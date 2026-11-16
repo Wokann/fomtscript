@@ -4,7 +4,7 @@ use thiserror::Error;
 
 use crate::const_scope::ConstScope;
 
-use super::{preprocessor::preprocess_constant_header, Options, PreprocessError};
+use super::{constant_expr, preprocessor::preprocess_constant_header, Options, PreprocessError};
 
 #[derive(Debug, Error, PartialEq, Eq)]
 pub enum ConstantHeaderError {
@@ -25,14 +25,17 @@ pub fn parse_constant_header(
     source: &str,
     options: &Options,
 ) -> Result<ConstScope, ConstantHeaderError> {
-    let source = preprocess_constant_header(source, options)?;
+    let (source, macros) = preprocess_constant_header(source, options)?;
     let mut scope = ConstScope::new();
+    scope.macros = macros;
     let mut current_type: Option<String> = None;
     let mut awaiting_enum_brace = false;
     let mut in_block_comment = false;
     let mut typed_values: HashMap<(String, i64), String> = HashMap::new();
+    let mut member = String::new();
+    let mut member_line = 0;
     for (index, raw) in source.lines().enumerate() {
-        let line = index + 1;
+        let mut line = index + 1;
         let mut text = raw.trim();
         if in_block_comment {
             let Some((_, rest)) = text.split_once("*/") else {
@@ -52,6 +55,20 @@ pub fn parse_constant_header(
         }
         if text.is_empty() || text.starts_with("//") {
             continue;
+        }
+        if current_type.is_some() && !awaiting_enum_brace && !text.starts_with('}') {
+            if member.is_empty() {
+                member_line = line;
+            }
+            member.push_str(text);
+            member.push(' ');
+            if !text.ends_with(',') {
+                continue;
+            }
+            text = member.trim();
+            line = member_line;
+        } else if !member.is_empty() {
+            return malformed(member_line, "enum member must end with ','");
         }
         if let Some(rest) = text.strip_prefix("typedef int ") {
             let Some(name) = rest.strip_suffix(';').map(str::trim) else {
@@ -416,10 +433,8 @@ pub fn parse_constant_header(
                 "enum member must contain one identifier and one integer",
             );
         }
-        let value = parse_integer(value).ok_or_else(|| ConstantHeaderError::Malformed {
-            line,
-            message: format!("'{value}' is not a supported integer"),
-        })?;
+        let value = constant_expr::evaluate(value, &|name| scope.const_int_value(name), false)
+            .map_err(|message| ConstantHeaderError::Malformed { line, message })?;
         let key = (type_name.to_owned(), value);
         if let Some(previous) = typed_values.insert(key, name.to_owned()) {
             return malformed(
@@ -430,6 +445,7 @@ pub fn parse_constant_header(
             );
         }
         scope.add_typed_int_const(type_name, name.to_owned(), value);
+        member.clear();
     }
     if let Some(name) = current_type {
         return malformed(
@@ -474,6 +490,29 @@ fn parse_integer(value: &str) -> Option<i64> {
 mod tests {
     use super::*;
     use crate::ast::{ConstVal, NameAccess, NameRef};
+
+    #[test]
+    fn evaluates_macros_and_previous_enumerators_without_game_specific_rules() {
+        let source = "#define INDEX(s,d) ((s)*30+(d)-1)\n#define PACK(s,d) ((s)|((d)<<2))\n#define NAMED PACK(2,15)\ntypedef enum Values {\nFIRST = INDEX(2,30),\nSECOND = NAMED,\nTHIRD = FIRST + 2,\nFOURTH = (0 ? 1/0 : SECOND),\n} Values;\n";
+        // Duplicate values remain invalid in fixed-ID domains.
+        assert!(parse_constant_header(source, &Options::default())
+            .unwrap_err()
+            .to_string()
+            .contains("assigns value"));
+        let scope = parse_constant_header(
+            &source.replace("SECOND),", "SECOND + 1),"),
+            &Options::default(),
+        )
+        .unwrap();
+        assert_eq!(scope.const_int_value("FIRST"), Some(89));
+        assert_eq!(scope.const_int_value("SECOND"), Some(62));
+        assert_eq!(scope.const_int_value("THIRD"), Some(91));
+        assert_eq!(scope.const_int_value("FOURTH"), Some(63));
+        for expression in ["UNKNOWN + 1", "1/0", "1 << 64", "9223372036854775807 + 1"] {
+            let input = format!("typedef enum Values {{\nBAD = {expression},\n}} Values;\n");
+            assert!(parse_constant_header(&input, &Options::default()).is_err());
+        }
+    }
 
     #[test]
     fn parses_targeted_typed_enum_members() {

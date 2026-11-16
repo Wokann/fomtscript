@@ -3,7 +3,8 @@
 //! This is deliberately separate from `compiler`: the latter remains the
 //! compatibility frontend for the original DSL.
 
-mod preprocessor;
+mod constant_expr;
+pub(crate) mod preprocessor;
 mod pretty;
 mod script;
 mod script_table;

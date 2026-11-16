@@ -503,20 +503,29 @@ int narrowed = (unsigned char)value;
 
 #### 宏函数和复杂预处理
 
-不支持把 C 宏当成可展开函数：
+头文件和脚本支持对象式宏、固定参数的函数式宏、嵌套参数、对象别名、
+`#undef`，以及反斜杠接 LF／CRLF 的续行。字符串和注释不会展开。
+常量头中定义的宏会传给调用表和后续脚本编译。
 
 ```c
-#define IS_WEEKEND(day) ((day) == 0 || (day) == 6)
-```
-
-直接写表达式，固定编号则放入带类型的枚举：
-
-```c
-if (day == DAY_OF_WEEK_SUNDAY || day == DAY_OF_WEEK_SATURDAY)
+#define DAY_INDEX(season, day) ((season) * 30 + (day) - 1)
+typedef enum ExampleDate
 {
-    CallScript(EventScript_WeekendEvent);
-}
+    EXAMPLE_DAY = DAY_INDEX(2, 30),
+    NEXT_DAY = EXAMPLE_DAY + 1,
+} ExampleDate;
 ```
+
+枚举初始化支持此前声明的整数常量、括号、ASCII 字符常量、整数字面量后缀、
+算术、位移、位运算、比较、逻辑及 `?:`。`#if` 使用同一套求值器，另支持
+`defined`；未定义名称按零处理，不求值未选中的分支。整数按 Mary 既有的
+有符号 64 位常量域进行检查，不模拟宿主 C 编译器的整数等级及无符号回绕。
+除零、溢出、非法位移和未知枚举常量均报错；同一固定 ID 枚举中的重复数值
+仍报错。宏不增加虚拟机指令；脚本正文的位运算只接受编译期整数操作数。
+
+不支持字符串化 `#`、令牌拼接 `##`、可变参数宏、类型转换及 `sizeof`，遇到
+时明确报错。include 文件仍由 CLI 现有加载流程识别。码表继续保留独立的
+`# 注释` 习惯：只处理条件指令，不把映射文本当成 C 令牌或展开其中的宏。
 
 目标差异仍可用受支持的条件块：
 

@@ -54,7 +54,7 @@ pub fn preprocess_conditionals(source: &str, options: &Options) -> Result<String
         })
         .collect::<Vec<_>>()
         .join("\n");
-    mary_c::preprocess(&conditional_source, options)
+    mary_c::preprocessor::conditionals_only(&conditional_source, options)
 }
 
 impl Charmap {

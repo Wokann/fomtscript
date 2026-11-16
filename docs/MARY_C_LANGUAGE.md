@@ -224,7 +224,7 @@ The current `&&` and `||` operators evaluate both operands and then emit VM `Log
 
 The unsupported surface falls into three different categories:
 
-- **Expressible by the existing IR but not yet modeled by the frontend/decompiler:** `while`, `continue`, loop `break`, `goto`, user labels, the conditional operator, the comma operator, and true short-circuit evaluation. Character literals, limited integer casts, and limited `sizeof` could also be compile-time features once Mary-C defines their exact meanings. Function-like macros are a missing preprocessor feature rather than a VM limitation.
+- **Expressible by the existing IR but not yet modeled by the frontend/decompiler:** `while`, `continue`, loop `break`, `goto`, user labels, the conditional operator, the comma operator, and true short-circuit evaluation. Limited integer casts and `sizeof` remain unsupported. Character constants and integer operators are supported in header constant expressions; bitwise operators in script bodies require compile-time integer operands.
 - **No general direct support in the current IR:** script parameters and return values, user-defined callable C functions, pointer dereference and general memory access, runtime arrays/structs/unions, floating point, bitwise operations and shifts, dynamic memory, the C standard library, and ordinary object-file linkage. These require verified native callables or a VM/runtime extension.
 - **Superficially C-like but semantically narrower:** addresses may be manipulated as integers but cannot be generally dereferenced; the text table is a build-time RIFF string table rather than a runtime C array; Mary-C headers accept only supported tables, enums, callable declarations, and target conditionals rather than arbitrary ISO C declarations.
 
@@ -463,20 +463,35 @@ Floating point likewise has no general replacement. A verified fixed-point proto
 
 #### Function-like macros and complex preprocessing
 
-Function-like C macros are unsupported:
+Object-like and fixed-arity function-like macros expand as tokens in headers and
+scripts, including nested arguments, object aliases, `#undef`, and backslash-LF
+or backslash-CRLF continuations. Strings and comments are never expanded.
+Header definitions are inherited by callable tables and script compilation.
 
 ```c
-#define IS_WEEKEND(day) ((day) == 0 || (day) == 6)
-```
-
-Write the expression directly, and put fixed numeric domains in typed enums:
-
-```c
-if (day == DAY_OF_WEEK_SUNDAY || day == DAY_OF_WEEK_SATURDAY)
+#define DAY_INDEX(season, day) ((season) * 30 + (day) - 1)
+typedef enum ExampleDate
 {
-    CallScript(EventScript_WeekendEvent);
-}
+    EXAMPLE_DAY = DAY_INDEX(2, 30),
+    NEXT_DAY = EXAMPLE_DAY + 1,
+} ExampleDate;
 ```
+
+Enum initializers accept preceding integer constants, parentheses, ASCII
+character constants, integer suffixes, arithmetic, shifts, bitwise operations,
+comparisons, logical operations and `?:`. `#if` uses the same evaluator, plus
+`defined`; unknown names there mean zero, and unselected branches are not
+evaluated. Arithmetic uses Mary's checked signed 64-bit constant domain, not
+the host C compiler's integer ranks or unsigned wrapping. Division by zero,
+overflow, invalid shifts and unresolved enum names are errors. Duplicate
+numeric IDs within a typed enum remain errors. Shared macro definitions do not
+create new VM instructions; script bitwise expressions must be constant.
+
+Stringification (`#`), token pasting (`##`), variadic macros, casts and `sizeof`
+are unsupported and diagnosed. Include-file discovery remains with the CLI's
+existing header loader. Charmap records retain their separate `# comment`
+rules: conditional directives are processed, while mapping text is not
+tokenized as C or macro-expanded.
 
 Target differences may still use supported conditionals:
 

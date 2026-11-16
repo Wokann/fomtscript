@@ -7,6 +7,7 @@ use crate::{
 
 #[derive(Clone, Debug, Default)]
 pub struct ConstScope {
+    pub(crate) macros: crate::mary_c::preprocessor::Macros,
     constants: HashMap<String, ConstVal>,
     callables: HashMap<String, (CallId, CallableShape)>,
     user_types: HashMap<String, usize>,

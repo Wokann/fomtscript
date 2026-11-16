@@ -7,7 +7,7 @@ use crate::{
     ir::{CallId, ValueType},
 };
 
-use super::{preprocess, Options, PreprocessError};
+use super::{Options, PreprocessError};
 
 #[derive(Debug, Error)]
 pub enum MaryCError {
@@ -67,7 +67,7 @@ pub fn parse_callable_table_with_scope(
     options: &Options,
     base_scope: &ConstScope,
 ) -> Result<CallableTable, MaryCError> {
-    let source = preprocess(source, options)?;
+    let source = super::preprocessor::preprocess_with_macros(source, options, &base_scope.macros)?;
     let tokens = lex(&source)?;
     Parser { tokens, cursor: 0 }.table(base_scope.clone())
 }

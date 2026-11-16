@@ -76,6 +76,12 @@ enum K {
     Ge,
     AndAnd,
     OrOr,
+    BitAnd,
+    BitOr,
+    BitXor,
+    Shl,
+    Shr,
+    Tilde,
     PlusPlus,
     MinusMinus,
 }
@@ -224,12 +230,14 @@ fn parse_scripts_inner(
     scope: &ConstScope,
     script_table: Option<&ScriptTable>,
 ) -> Result<ScriptContext, MaryScriptError> {
-    let source = preprocess(source, options)?;
+    let source = super::preprocessor::preprocess_with_macros(source, options, &scope.macros)?;
     let tokens = lex(&source)?;
     let mut parser = P {
         tokens,
         at: 0,
         controls: Vec::new(),
+        scope,
+        constant_locals: vec![HashMap::new()],
     };
     let (mut text_constants, declared_text_names) = parser.text_table_and_declarations()?;
     let mut scripts = Vec::new();
@@ -513,10 +521,28 @@ fn validate_calls(statements: &[Stmt], scope: &ConstScope) -> Vec<CompileError> 
     out
 }
 
-struct P {
+struct P<'a> {
     tokens: Vec<Tok>,
     at: usize,
     controls: Vec<Control>,
+    scope: &'a ConstScope,
+    constant_locals: Vec<HashMap<String, Option<ConstVal>>>,
+}
+
+struct ConstantEnvironment<'a> {
+    scope: &'a ConstScope,
+    locals: &'a [HashMap<String, Option<ConstVal>>],
+}
+
+impl NameAccess for ConstantEnvironment<'_> {
+    fn lookup_name(&self, name: &str) -> Option<NameRef<'_>> {
+        for locals in self.locals.iter().rev() {
+            if let Some(value) = locals.get(name) {
+                return value.as_ref().map(NameRef::Const);
+            }
+        }
+        self.scope.lookup_name(name)
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -525,7 +551,16 @@ enum Control {
     Loop,
 }
 
-impl P {
+impl P<'_> {
+    fn constant(&self, expression: &Expr) -> Option<ConstVal> {
+        ConstVal::eval_expr(
+            expression,
+            &ConstantEnvironment {
+                scope: self.scope,
+                locals: &self.constant_locals,
+            },
+        )
+    }
     fn text_table_and_declarations(&mut self) -> Result<(Vec<Stmt>, Vec<String>), MaryScriptError> {
         if !self.eat_word("mary_text_table") {
             return Ok((Vec::new(), Vec::new()));
@@ -608,6 +643,7 @@ impl P {
 
     fn block(&mut self) -> Result<Vec<Stmt>, MaryScriptError> {
         self.take(K::Lb)?;
+        self.constant_locals.push(HashMap::new());
         let mut out = Vec::new();
         while !self.eat(&K::Rb) {
             if self.end() {
@@ -618,6 +654,7 @@ impl P {
             }
             out.push(self.stmt()?);
         }
+        self.constant_locals.pop();
         Ok(out)
     }
 
@@ -666,6 +703,7 @@ impl P {
             return Ok(Stmt::DoWhile(cond, body));
         }
         if self.eat_word("for") {
+            self.constant_locals.push(HashMap::new());
             self.take(K::Lp)?;
             let init = if self.eat_word("int") {
                 Stmt::Vars(self.declarations(false)?)
@@ -680,6 +718,7 @@ impl P {
             self.controls.push(Control::Loop);
             let body = self.block()?;
             self.controls.pop();
+            self.constant_locals.pop();
             return Ok(Stmt::For(Box::new((cond, init, iter, body))));
         }
         if self.eat_word("switch") {
@@ -727,6 +766,10 @@ impl P {
         let mut out = Vec::new();
         loop {
             let name = self.id()?;
+            self.constant_locals
+                .last_mut()
+                .unwrap()
+                .insert(name.clone(), None);
             let value = if self.eat(&K::Eq) {
                 Some(self.expr(0)?)
             } else if require_init {
@@ -734,6 +777,13 @@ impl P {
             } else {
                 None
             };
+            if require_init {
+                let constant = value.as_ref().and_then(|v| self.constant(v));
+                self.constant_locals
+                    .last_mut()
+                    .unwrap()
+                    .insert(name.clone(), constant);
+            }
             out.push((name, value));
             if !self.eat(&K::Comma) {
                 break;
@@ -794,9 +844,11 @@ impl P {
 
     fn switch(&mut self, expr: Expr, layout: SwitchLayout) -> Result<Stmt, MaryScriptError> {
         self.take(K::Lb)?;
+        self.constant_locals.push(HashMap::new());
         self.controls.push(Control::Switch);
         let result = self.switch_cases();
         self.controls.pop();
+        self.constant_locals.pop();
         Ok(Stmt::Switch(expr, result?, SwitchId(0), layout))
     }
 
@@ -866,7 +918,15 @@ impl P {
         Ok(e)
     }
     fn expr(&mut self, min: u8) -> Result<Expr, MaryScriptError> {
-        let mut lhs = if self.eat(&K::Minus) {
+        let mut lhs = if self.eat(&K::Plus) {
+            self.expr(11)?
+        } else if self.eat(&K::Tilde) {
+            let inner = self.expr(11)?;
+            let Some(ConstVal::Int(value)) = self.constant(&inner) else {
+                return self.err("bitwise operators require integer constant operands");
+            };
+            Expr::Int(!value)
+        } else if self.eat(&K::Minus) {
             Expr::OpNeg(Box::new(self.expr(11)?))
         } else if self.eat(&K::Bang) {
             Expr::OpNot(Box::new(self.expr(11)?))
@@ -883,6 +943,25 @@ impl P {
             }
             self.at += 1;
             let rhs = self.expr(prec + 1)?;
+            if matches!(op, K::BitAnd | K::BitOr | K::BitXor | K::Shl | K::Shr) {
+                let (Some(ConstVal::Int(a)), Some(ConstVal::Int(b))) =
+                    (self.constant(&lhs), self.constant(&rhs))
+                else {
+                    return self.err("bitwise operators require integer constant operands");
+                };
+                let operation = match op {
+                    K::BitAnd => "&",
+                    K::BitOr => "|",
+                    K::BitXor => "^",
+                    K::Shl => "<<",
+                    _ => ">>",
+                };
+                lhs = Expr::Int(
+                    super::constant_expr::apply(operation, a, b)
+                        .map_err(|message| self.syntax(&message))?,
+                );
+                continue;
+            }
             lhs = match op {
                 K::Plus => Expr::OpAdd(Box::new((lhs, rhs))),
                 K::Minus => Expr::OpSub(Box::new((lhs, rhs))),
@@ -945,10 +1024,14 @@ impl P {
         let p = match k {
             K::OrOr => 1,
             K::AndAnd => 2,
-            K::EqEq | K::Ne => 3,
-            K::Lt | K::Le | K::Gt | K::Ge => 4,
-            K::Plus | K::Minus => 5,
-            K::Star | K::Slash | K::Percent => 6,
+            K::BitOr => 3,
+            K::BitXor => 4,
+            K::BitAnd => 5,
+            K::EqEq | K::Ne => 6,
+            K::Lt | K::Le | K::Gt | K::Ge => 7,
+            K::Shl | K::Shr => 8,
+            K::Plus | K::Minus => 9,
+            K::Star | K::Slash | K::Percent => 10,
             _ => return None,
         };
         Some((p, k))
@@ -1091,20 +1174,17 @@ fn lex(s: &str) -> Result<Vec<Tok>, MaryScriptError> {
             let st = i;
             i += 1;
             col += 1;
-            while i < b.len() && (b[i].is_ascii_hexdigit() || b[i] == b'x' || b[i] == b'X') {
+            while i < b.len() && (b[i].is_ascii_alphanumeric() || b[i] == b'_') {
                 i += 1;
                 col += 1
             }
             let t = &s[st..i];
-            let v = if let Some(h) = t.strip_prefix("0x").or_else(|| t.strip_prefix("0X")) {
-                i64::from_str_radix(h, 16)
-            } else {
-                t.parse()
-            }
-            .map_err(|_| MaryScriptError::Syntax {
-                line,
-                column: c0,
-                message: format!("invalid integer {t}"),
+            let v = super::constant_expr::evaluate(t, &|_| None, false).map_err(|message| {
+                MaryScriptError::Syntax {
+                    line,
+                    column: c0,
+                    message,
+                }
             })?;
             K::Int(v)
         } else if b[i] == b'"' {
@@ -1175,6 +1255,8 @@ fn lex(s: &str) -> Result<Vec<Tok>, MaryScriptError> {
                 Some((b'>', b'=')) => Some(K::Ge),
                 Some((b'&', b'&')) => Some(K::AndAnd),
                 Some((b'|', b'|')) => Some(K::OrOr),
+                Some((b'<', b'<')) => Some(K::Shl),
+                Some((b'>', b'>')) => Some(K::Shr),
                 Some((b'+', b'+')) => Some(K::PlusPlus),
                 Some((b'-', b'-')) => Some(K::MinusMinus),
                 _ => None,
@@ -1199,6 +1281,10 @@ fn lex(s: &str) -> Result<Vec<Tok>, MaryScriptError> {
                     b'/' => K::Slash,
                     b'%' => K::Percent,
                     b'!' => K::Bang,
+                    b'~' => K::Tilde,
+                    b'&' => K::BitAnd,
+                    b'|' => K::BitOr,
+                    b'^' => K::BitXor,
                     b'=' => K::Eq,
                     b'<' => K::Lt,
                     b'>' => K::Gt,
@@ -1223,6 +1309,51 @@ fn lex(s: &str) -> Result<Vec<Tok>, MaryScriptError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn header_macros_compile_to_the_same_literal_values() {
+        let header = "#define PACK(s,d) ((s)|((d)<<2))\n#define NAMED PACK(SEASON,15)\ntypedef enum Season {\nSEASON = 2,\n} Season;\n";
+        let options = Options::default();
+        let mut scope = super::super::parse_constant_header(header, &options).unwrap();
+        scope.add_proc(
+            "Show".into(),
+            crate::ir::CallId(1),
+            vec![crate::ir::ValueType::Integer],
+        );
+        let symbolic = parse_scripts(
+            "mary_script(7) void Test(void) { Show(NAMED); return; }",
+            &options,
+            &scope,
+        )
+        .unwrap();
+        let numeric = parse_scripts(
+            "mary_script(7) void Test(void) { Show(62); return; }",
+            &options,
+            &scope,
+        )
+        .unwrap();
+        assert_eq!(
+            crate::bytecode::encode_script(&symbolic.scripts[0].2),
+            crate::bytecode::encode_script(&numeric.scripts[0].2)
+        );
+        assert!(parse_scripts(
+            "mary_script(7) void Test(void) { int x=1; Show(PACK(x,15)); return; }",
+            &options,
+            &scope
+        )
+        .is_err());
+        assert!(parse_scripts(
+            "mary_script(7) void Test(void) { int SEASON=1; Show(PACK(SEASON,15)); return; }",
+            &options,
+            &scope
+        )
+        .is_err());
+        assert!(parse_scripts(
+            "mary_script(7) void Test(void) { const int s=2; Show(PACK(s,15)); return; }",
+            &options,
+            &scope
+        )
+        .is_ok());
+    }
     use crate::{
         bytecode::encode_script,
         ir::{CallId, ValueType},
