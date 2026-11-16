@@ -7275,13 +7275,13 @@ fn typed_callable_return_constants_are_printed_in_comparisons() {
 fn typed_callable_return_type_propagates_through_a_local_variable() {
     let options = Options::default().define("MARY_FOMT_US").unwrap();
     let constants = parse_constant_header(
-        "typedef enum MarySeason {\nSEASON_FALL = 2,\n} MarySeason;\n",
+        "typedef enum Season {\nSEASON_FALL = 2,\n} Season;\n",
         &options,
     )
     .unwrap();
     let callables = parse_callable_table_with_scope(
         "mary_callable_table { GetSeason, }\n\
-         MarySeason GetSeason(void);\n",
+         Season GetSeason(void);\n",
         &options,
         &constants,
     )
