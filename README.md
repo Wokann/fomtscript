@@ -1,5 +1,7 @@
 # Mary
 
+> This repository has been merged into the [FoMT project](https://github.com/Wokann/fomt); this standalone repository is archived, and further maintenance and updates are handled in FoMT.
+
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 Mary is a portable C++17 compiler, decompiler and ROM importer for the event

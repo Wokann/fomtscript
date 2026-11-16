@@ -1,5 +1,7 @@
 # Mary
 
+> 本仓库已合并进 [FoMT 工程](https://github.com/Wokann/fomt)，此独立仓库已归档，后续维护与更新由 FoMT 工程负责。
+
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 Mary 是使用 C++17 编写的跨平台剧情脚本编译器、反编译器及 ROM 导入工具。
