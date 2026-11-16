@@ -1,4 +1,7 @@
-/target
+/mary
+/mary.exe
+/mary-check
+/mary-check.exe
 /test_failures/
 /rom/
 /decompiled_text/
