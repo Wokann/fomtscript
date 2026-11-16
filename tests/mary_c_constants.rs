@@ -1667,7 +1667,12 @@ fn lou_or_ruby_gamecube_recipe_and_inn_roles_match_all_targets() {
         for ordered_roles in [&recipes[..], &inn_roles[..]] {
             let expected = ordered_roles
                 .iter()
-                .map(|role| format!("{prefix}{role}"))
+                .map(|role| {
+                    let role = if *role == "GameCubeRecipe10AppleSouffle" && target.starts_with("MARY_FOMT_") {
+                        "GameCubeRecipe10BakedApple"
+                    } else { role };
+                    format!("{prefix}{role}")
+                })
                 .collect::<Vec<_>>();
             assert!(
                 names
@@ -13252,7 +13257,7 @@ fn fomt_lou_gifts_and_gamecube_recipes_use_item_categories_and_unlock_order() {
             "gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe07TurbojoltXL",
             "gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe08VegetableJuice",
             "gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe09CurryBread",
-            "gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe10AppleSouffle",
+            "gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe10BakedApple",
         ] {
             assert!(
                 names.iter().flatten().any(|name| name == expected),
@@ -30250,7 +30255,7 @@ fn complete_food_article_and_tool_id_tables_are_contiguous_on_all_four_targets()
             (0x42, "ITEM_FOOD_FLOUR"),
             (0x44, "ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR"),
             (0x6B, "ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET"),
-            (0x75, "ITEM_FOOD_APPLE_SOUFFLE"),
+            (0x75, if target.starts_with("MARY_MFOMT_") { "ITEM_FOOD_APPLE_SOUFFLE" } else { "ITEM_FOOD_BAKED_APPLE" }),
             (0x7B, "ITEM_FOOD_DINNER_ROLL"),
             (0x89, "ITEM_FOOD_FRIED_BUCKWHEAT_NOODLES"),
             (0xA5, "ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL"),
@@ -31167,15 +31172,15 @@ fn fishing_record_table_preserves_all_59_physical_slots() {
             );
         }
         assert!(
-            constants.typed_int_const_name(record_type, 59).is_none(),
-            "{target}: fishing-record table must stop after ID 58"
+            constants.typed_int_const_name(record_type, 59) == if target.starts_with("MARY_FOMT_") { Some("FISHING_RECORD_COUNT") } else { None },
+            "{target}: slot 59 is only the count sentinel, not a fish record"
         );
         for (id, expected) in [
             (0, "FISHING_RECORD_PIRATE_FORTUNE"),
             (7, "FISHING_RECORD_BOOTS"),
             (8, "FISHING_RECORD_ROCK_TROUT"),
-            (22, "FISHING_RECORD_SILVER_CARP_22"),
-            (37, "FISHING_RECORD_SILVER_CARP_37"),
+            (22, if target.starts_with("MARY_MFOMT_") { "FISHING_RECORD_SILVER_CARP_22" } else { "FISHING_RECORD_SILVER_CRUCIAN" }),
+            (37, if target.starts_with("MARY_MFOMT_") { "FISHING_RECORD_SILVER_CARP_37" } else { "FISHING_RECORD_SILVER_CARP" }),
             (52, "FISHING_RECORD_LAKE_SMELT"),
             (53, "FISHING_RECORD_JAPANESE_HUCHEN"),
             (58, "FISHING_RECORD_SQUID"),
@@ -32737,7 +32742,7 @@ fn fomt_animal_contest_reception_preserves_us_judging_prompt_sharing() {
             assert!(
                 names
                     .iter()
-                    .any(|name| name.ends_with("Shared_CowAndSheepContestJudgingStartPrompt")),
+                    .any(|name| name.ends_with("CowContestJudgingStartPrompt")),
                 "{target}: {names:?}"
             );
         } else {
@@ -38664,7 +38669,7 @@ fn popuri_and_kai_wedding_group_keeps_shared_ceremony_roles_and_fomt_us_lillia_e
 
         let lillia = symbols.names(first_slot + 4, symbols.text_count(first_slot + 4));
         let first_role = if fomt_us {
-            "LilliaLocalizationErrorClaimsMarriageToKai"
+            "LilliaReflectsOnPopurisWedding"
         } else {
             "LilliaReflectsOnPopuriBecomingABride"
         };

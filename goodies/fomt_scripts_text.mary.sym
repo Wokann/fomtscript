@@ -3420,14 +3420,14 @@ mary_script_symbols
             gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MenuExchangeMedalsForPrizes,
             gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_AnimalContestMedalExchangePrompt,
             gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_AnimalContestExchangeBlockedWhileHoldingItem,
-            gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_Shared_CowAndSheepContestJudgingStartPrompt,
+            gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_CowContestJudgingStartPrompt,
         #else
             gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_SoYoureGoingToExchangeYour,
             gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_YouCantDoItWhileHolding,
             gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_YouWantToExchangeYourMedal,
             gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MenuExchangeMedalsForPrizes,
             #if defined(REGION_US) || defined(REGION_EU)
-                gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_Shared_CowAndSheepContestJudgingStartPrompt,
+                gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_CowContestJudgingStartPrompt,
             #elif defined(REGION_JP)
                 gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_CowContestJudgingStartPrompt,
             #endif
@@ -8437,7 +8437,7 @@ mary_script_symbols
     EventScript_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupLilliaDialogue
     {
         #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupLilliaDialogue_LilliaLocalizationErrorClaimsMarriageToKai,
+            gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupLilliaDialogue_LilliaReflectsOnPopurisWedding,
         #elif defined(REGION_JP)
             gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupLilliaDialogue_LilliaReflectsOnPopuriBecomingABride,
         #endif
@@ -11092,7 +11092,7 @@ mary_script_symbols
         gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe07TurbojoltXL,
         gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe08VegetableJuice,
         gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe09CurryBread,
-        gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe10AppleSouffle,
+        gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe10BakedApple,
         gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FLowFriendshipFirstConversation,
         gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FLowFriendshipRepeatConversation,
         gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FMediumFriendshipFirstConversation,
@@ -12741,9 +12741,19 @@ mary_script_symbols
             gText_TV_HarvestGoddessRockPaperScissors_PlayerCountdown,
             gText_TV_HarvestGoddessRockPaperScissors_GoddessCountdown,
         #endif
-        gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock,
-        gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper,
-        gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors,
+        #if defined(REGION_JP)
+            gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock,
+            gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors,
+            gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper,
+        #elif defined(REGION_DE)
+            gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors,
+            gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock,
+            gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper,
+        #else
+            gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock,
+            gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper,
+            gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors,
+        #endif
         gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessRockDraw,
         gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessScissorsWin,
         gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessPaperLoss,
