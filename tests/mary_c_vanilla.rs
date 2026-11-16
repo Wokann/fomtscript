@@ -1765,7 +1765,7 @@ fn verify(case: &RomCase) -> Result<(), Box<dyn std::error::Error>> {
             assert!(source.contains("CallScript(EventScript_FestivalEvent_HarvestSpriteTeaParty)"));
         }
         if name == "EventScript_LocationTransition_EnterFarmWithDailyEventDispatch" {
-            assert!(source.contains("var_1 == SEASON_SPRING && var_2 == DAY_OF_MONTH_03"));
+            assert!(source.contains("var_1 == SEASON_SPRING && var_2 == DAY_03"));
             assert!(source.contains("CallScript(EventScript_NPCEvent_Won_Introduction)"));
             assert!(source.contains("GetMoney() >= 500"));
             assert!(source.contains("CallScript(EventScript_NPCEvent_Won_AppleChallenge)"));

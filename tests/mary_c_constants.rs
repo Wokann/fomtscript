@@ -8134,7 +8134,7 @@ fn calendar_values_are_printed_symbolically_for_all_targets() {
             "{target}: {source}"
         );
         assert!(
-            source.contains("VarGet(VAR_DAY) == DAY_OF_MONTH_30"),
+            source.contains("VarGet(VAR_DAY) == DAY_30"),
             "{target}: {source}"
         );
         assert!(
