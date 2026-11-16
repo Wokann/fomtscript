@@ -16,9 +16,9 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: make -j4 check CXXFLAGS="-O2 -Wall -Wextra -Wpedantic -Werror"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: mary-${{ runner.os }}-${{ runner.arch }}
           path: mary
@@ -27,7 +27,7 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
@@ -35,7 +35,7 @@ jobs:
           install: make mingw-w64-x86_64-gcc
       - shell: msys2 {0}
         run: make -j4 check CXXFLAGS="-O2 -Wall -Wextra -Wpedantic -Werror"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: mary-Windows-X64
           path: mary.exe
