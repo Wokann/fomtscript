@@ -8,7 +8,7 @@
 #include <sstream>
 #include <stdexcept>
 
-namespace mary
+namespace fomtscript
 {
 namespace
 {
@@ -68,7 +68,7 @@ std::string render(const std::string &family, const std::vector<Region> &regions
                    [](unsigned char c) { return char(std::toupper(c)); });
     std::string out =
         "// " + upper +
-        "-only decompiler symbols. Post-preprocess positions are IDs.\nmary_script_symbols\n{\n";
+        "-only decompiler symbols. Post-preprocess positions are IDs.\nscript_symbols\n{\n";
     std::size_t count = 0;
     for (auto &region : regions)
         count = std::max(count, region.second.size());
@@ -127,8 +127,8 @@ void generate_symbol_tables(const std::vector<fs::path> &roms, const fs::path &o
                               { "DE", slots(roms[3]) } };
     std::vector<Region> mfomt{ { "JP", slots(roms[4]) }, { "US", slots(roms[5]) } };
     fs::create_directories(output);
-    write_text(output / "fomt_scripts_text.mary.sym", render("fomt", fomt));
-    write_text(output / "mfomt_scripts_text.mary.sym", render("mfomt", mfomt));
+    write_text(output / "fomt_scripts_text.sym", render("fomt", fomt));
+    write_text(output / "mfomt_scripts_text.sym", render("mfomt", mfomt));
 }
 
-} // namespace mary
+} // namespace fomtscript

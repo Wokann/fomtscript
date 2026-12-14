@@ -4,7 +4,7 @@
 #include <initializer_list>
 #include <stdexcept>
 
-namespace mary
+namespace fomtscript
 {
 namespace
 {
@@ -714,6 +714,17 @@ class Decompiler
             case Op::Case:
                 case_marker(ins);
                 break;
+            case Op::JmpIndirect:
+            {
+                if (!suffix({ AnyExpr }))
+                    fail("indirect jump requires a target offset");
+                Statement s;
+                s.kind = Statement::JumpIndirect;
+                s.expression = pop_expr();
+                push_stmt(std::move(s));
+                ++pc;
+                break;
+            }
             case Op::Exit:
             {
                 Statement s;
@@ -744,4 +755,4 @@ std::vector<Statement> decompile_instructions(const std::vector<Instruction> &in
     return Decompiler(instructions, scope).run();
 }
 
-} // namespace mary
+} // namespace fomtscript

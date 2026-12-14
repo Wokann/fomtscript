@@ -4,7 +4,7 @@
 #include <cctype>
 #include <stdexcept>
 
-namespace mary
+namespace fomtscript
 {
 namespace
 {
@@ -157,4 +157,4 @@ bool Charmap::is_named_escape(std::string_view text)
     return true;
 }
 
-} // namespace mary
+} // namespace fomtscript

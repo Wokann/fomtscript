@@ -6,7 +6,7 @@
 #include <sstream>
 #include <stdexcept>
 
-namespace mary
+namespace fomtscript
 {
 namespace
 {
@@ -208,7 +208,8 @@ class Backpropagator
                 auto value = -*positive;
                 if (auto name = get(scope.typed_constants, std::make_pair(expected.name, value)))
                 {
-                    e = Expr::operation(Expr::Call, "mary_negated_int", { Expr::named(*name) });
+                    e = Expr::operation(Expr::Call, "NEG",
+                                        { Expr::operation(Expr::Unary, "-", { Expr::named(*name) }) });
                     return;
                 }
                 if (auto wrapper = get(scope.identity_names, expected.name))
@@ -216,8 +217,7 @@ class Backpropagator
                     e = Expr::operation(Expr::Call,
                                         *wrapper,
                                         { Expr::operation(Expr::Call,
-                                                          "mary_negated_int",
-                                                          { Expr::integer(value) }) });
+                                                          "NEG", { Expr::integer(*positive) }) });
                     return;
                 }
             }
@@ -298,6 +298,7 @@ class Backpropagator
                     expression(s.expression, requirements);
                 }
                 break;
+            case Statement::JumpIndirect:
             case Statement::Expression:
             case Statement::Call:
                 expression(s.expression, requirements);
@@ -444,7 +445,7 @@ Outcomes outcomes(const std::vector<Statement> &body)
         if (!result.falls)
             break;
         Outcomes current;
-        if (s.kind == Statement::Exit)
+        if (s.kind == Statement::Exit || s.kind == Statement::JumpIndirect)
             current = { false, true, false };
         else if (s.kind == Statement::Break)
             current = { false, false, true };
@@ -614,12 +615,13 @@ void Decorator::typed(Expr &e, ValueType expected) const
         value ? get(scope.typed_constants, std::make_pair(expected.name, *value)) : std::nullopt;
     auto wrapper = get(scope.identity_names, expected.name);
     if (named)
-        e = Expr::operation(Expr::Call, "mary_negated_int", { Expr::named(*named) });
+        e = Expr::operation(Expr::Call, "NEG",
+                            { Expr::operation(Expr::Unary, "-", { Expr::named(*named) }) });
     else if (value && wrapper)
         e = Expr::operation(
             Expr::Call,
             *wrapper,
-            { Expr::operation(Expr::Call, "mary_negated_int", { Expr::integer(*value) }) });
+            { Expr::operation(Expr::Call, "NEG", { Expr::integer(-*value) }) });
     else if (!value && wrapper)
         e = Expr::operation(Expr::Call, *wrapper, { std::move(e) });
     else if (!value && e.kind == Expr::Binary && (e.name == "+" || e.name == "-"))
@@ -628,7 +630,9 @@ void Decorator::typed(Expr &e, ValueType expected) const
 
 void Decorator::invoke(Expr &e)
 {
-    if (e.name == "mary_negated_int" || scope.typed_identities.count(e.name))
+    if (e.name == "NEG")
+        return;
+    if (scope.typed_identities.count(e.name))
     {
         for (auto &arg : e.args)
             expression(arg);
@@ -836,7 +840,7 @@ void Decorator::expression(Expr &e)
     if (e.kind == Expr::Unary && e.name == "-" && e.args[0].kind == Expr::Int &&
         e.args[0].value != INT64_MIN)
     {
-        e = Expr::operation(Expr::Call, "mary_negated_int", { Expr::integer(-e.args[0].value) });
+        e = Expr::operation(Expr::Call, "NEG", { e.args[0] });
         return;
     }
     if (comparison(e))
@@ -907,6 +911,7 @@ void Decorator::statement(Statement &s)
                 state.values.erase(s.name);
             break;
         }
+        case Statement::JumpIndirect:
         case Statement::Expression:
         case Statement::Call:
             expression(s.expression);
@@ -1116,4 +1121,4 @@ std::vector<Statement> decompile_script(const Script &script,
     return body;
 }
 
-} // namespace mary
+} // namespace fomtscript

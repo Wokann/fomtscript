@@ -1,12 +1,13 @@
 #include "preprocessor.hh"
 #include "constant_expr.hh"
+#include "io.hh"
 
 #include <algorithm>
 #include <cctype>
 #include <iterator>
 #include <stdexcept>
 
-namespace mary
+namespace fomtscript
 {
 namespace
 {
@@ -14,9 +15,21 @@ namespace
 using Token = PreprocessToken;
 using Tokens = std::vector<Token>;
 
+class PreprocessError : public std::runtime_error
+{
+  public:
+    PreprocessError(std::size_t line, const std::string &message)
+      : std::runtime_error("line " + std::to_string(line) + ": " + message),
+        line(line), message(message)
+    {
+    }
+    std::size_t line;
+    std::string message;
+};
+
 [[noreturn]] void fail(std::size_t line, const std::string &message)
 {
-    throw std::runtime_error("line " + std::to_string(line) + ": " + message);
+    throw PreprocessError(line, message);
 }
 
 bool space(char c)
@@ -117,7 +130,10 @@ Tokens tokenize(std::string_view text, bool &in_comment, std::size_t line)
             while (at < text.size() && (static_cast<unsigned char>(text[at]) & 0xc0) == 0x80)
                 ++at;
         }
-        tokens.push_back(token(std::string(text.substr(start, at - start)), trivia, identifier));
+        auto value = text.substr(start, at - start);
+        tokens.push_back(token(std::string(value), trivia, identifier));
+        tokens.back().line = line;
+        line += std::count(value.begin(), value.end(), '\n');
     }
     return tokens;
 }
@@ -266,7 +282,10 @@ Tokens expand(Tokens tokens, const Macros &macros, std::size_t line, unsigned de
                 replacement.insert(replacement.end(), arg.begin(), arg.end());
             }
             else
+            {
                 replacement.push_back(t);
+                replacement.back().line = tokens[at].line;
+            }
         }
         auto hidden = tokens[at].hidden;
         hidden.insert(name);
@@ -314,7 +333,14 @@ bool condition(std::string_view text, const Macros &macros, std::size_t line)
         tokens.insert(tokens.begin() + at, token(present ? "1" : "0"));
     }
     auto expanded = expand(std::move(tokens), macros, line);
-    return evaluate_constant(render(expanded), {}, true) != 0;
+    try
+    {
+        return evaluate_constant(render(expanded), {}, true) != 0;
+    }
+    catch (const std::runtime_error &error)
+    {
+        fail(line, error.what());
+    }
 }
 
 struct Conditional
@@ -409,6 +435,231 @@ std::string_view next_line(std::string_view &source)
     return line;
 }
 
+std::string_view directive_name(std::string_view text)
+{
+    text = trim(text);
+    const auto split = std::find_if(text.begin(), text.end(), space) - text.begin();
+    return text.substr(0, std::size_t(split));
+}
+
+class Preprocessing
+{
+  public:
+    Preprocessed result;
+    std::vector<fs::path> scanned_includes;
+
+    explicit Preprocessing(const IncludeOptions *options, bool scan = false)
+      : options(options), scan(scan)
+    {
+    }
+
+    void file(std::string_view source, const fs::path &path, std::size_t depth = 0)
+    {
+        const auto id = file_id(path);
+        if (!path.empty())
+            active_files.emplace_back(fs::weakly_canonical(path), macro_changes);
+        try
+        {
+            process(source, id, depth);
+        }
+        catch (const PreprocessError &error)
+        {
+            if (path.empty())
+                throw;
+            throw std::runtime_error(path.generic_u8string() + ":" +
+                                     std::to_string(error.line) + ": " + error.message);
+        }
+        if (!path.empty())
+            active_files.pop_back();
+    }
+
+  private:
+    const IncludeOptions *options;
+    bool scan;
+    bool at_line_start = true, line_has_code = false;
+    std::size_t macro_changes = 0;
+    std::vector<std::pair<fs::path, std::size_t>> active_files;
+
+    std::size_t file_id(const fs::path &path)
+    {
+        auto &files = result.locations.files;
+        auto found = std::find(files.begin(), files.end(), path);
+        if (found != files.end())
+            return std::size_t(found - files.begin());
+        files.push_back(path);
+        return files.size() - 1;
+    }
+
+    void append(std::string_view text, std::size_t file, std::size_t line, bool trivia)
+    {
+        while (!text.empty())
+        {
+            const auto part = next_line(text);
+            if (at_line_start)
+            {
+                result.locations.lines.push_back({ file, line });
+                line_has_code = false;
+            }
+            if (!trivia && !line_has_code)
+            {
+                result.locations.lines.back() = { file, line };
+                line_has_code = true;
+            }
+            result.text += part;
+            at_line_start = part.back() == '\n';
+            ++line;
+        }
+    }
+
+    void include(std::string_view args, std::size_t file, std::size_t line, std::size_t depth)
+    {
+        if (!options && !scan)
+            fail(line, "unsupported #include");
+        auto text = trim(args);
+        if (text.size() < 2 || text.front() != '"' || text.back() != '"' ||
+            text.substr(1, text.size() - 2).find('"') != std::string_view::npos)
+            fail(line, "FoMTScript C include must use one quoted path");
+        auto name = fs::u8path(text.substr(1, text.size() - 2));
+        if (name.empty())
+            fail(line, "FoMTScript C include path is empty");
+        if (scan)
+        {
+            scanned_includes.push_back(name);
+            return;
+        }
+        const auto provided = options->provided.find(name.filename());
+        auto path = result.locations.files.at(file).parent_path() / name;
+        if (!name.is_absolute() && !fs::is_regular_file(path))
+        {
+            for (const auto &directory : options->directories)
+            {
+                auto candidate = directory / name;
+                if (fs::is_regular_file(candidate))
+                {
+                    path = std::move(candidate);
+                    break;
+                }
+            }
+            // Explicitly supplied metadata can also satisfy a bare include.
+            if (!name.has_parent_path() && !fs::is_regular_file(path) &&
+                provided != options->provided.end())
+                path = provided->second;
+        }
+        if (!fs::is_regular_file(path))
+            fail(line, "include not found: " + name.generic_u8string());
+        path = path.lexically_normal();
+        const auto target = file_id(path), start = result.text.size();
+        if (provided == options->provided.end() || !fs::equivalent(path, provided->second))
+        {
+            // A guard changes the macro state before a valid recursive include.
+            const auto entry = std::make_pair(fs::weakly_canonical(path), macro_changes);
+            if (std::find(active_files.begin(), active_files.end(), entry) != active_files.end())
+                fail(line, "recursive include: " + name.generic_u8string());
+            // A cycle which continually mutates macros must also terminate.
+            if (depth == 64)
+                fail(line, "include nesting limit exceeded at " + name.generic_u8string());
+            try
+            {
+                this->file(read_text(path), path, depth + 1);
+            }
+            catch (const std::runtime_error &error)
+            {
+                throw std::runtime_error(std::string(error.what()) + "\n  included from " +
+                                         result.locations.files.at(file).generic_u8string() + ":" +
+                                         std::to_string(line));
+            }
+            if (!at_line_start)
+                append("\n", target, 0, true);
+        }
+        result.includes.push_back({ { file, line }, target, start, result.text.size(), name });
+    }
+
+    void process(std::string_view source, std::size_t file, std::size_t depth)
+    {
+        auto &macros = result.macros;
+        std::vector<Conditional> stack;
+        Tokens pending;
+        bool comment = false;
+        std::size_t line = 0, pending_line = 1;
+        auto flush = [&]
+        {
+            std::size_t previous = pending_line;
+            for (auto &item : expand(std::move(pending), macros, pending_line))
+            {
+                if (item.line)
+                    previous = item.line;
+                append(item.text, file, previous, item.trivia);
+            }
+            pending.clear();
+        };
+        while (!source.empty())
+        {
+            const auto start_line = ++line;
+            std::string logical(next_line(source));
+            unsigned continuations = 0;
+            while ((logical.size() >= 2 && logical.substr(logical.size() - 2) == "\\\n") ||
+                   (logical.size() >= 3 && logical.substr(logical.size() - 3) == "\\\r\n"))
+            {
+                logical.resize(logical.size() - (logical[logical.size() - 2] == '\r' ? 3 : 2));
+                if (source.empty())
+                    break;
+                logical += next_line(source);
+                ++line;
+                ++continuations;
+            }
+            auto tokens = tokenize(logical, comment, start_line);
+            bool active = stack.empty() || stack.back().active;
+            auto first = std::find_if(tokens.begin(), tokens.end(), [](auto &t) { return !t.trivia; });
+            bool is_directive = first != tokens.end() && first->text == "#";
+            if (is_directive)
+            {
+                flush();
+                std::string text;
+                for (++first; first != tokens.end(); ++first)
+                    text += first->trivia ? " " : first->text;
+                auto name = directive_name(text);
+                if (name == "include")
+                {
+                    append("\n", file, start_line, true);
+                    if (active)
+                        include(trim(text).substr(name.size()), file, start_line, depth);
+                }
+                else
+                {
+                    directive(text, start_line, macros, stack);
+                    if (active && (name == "define" || name == "undef"))
+                        ++macro_changes;
+                    if (!logical.empty() && logical.back() == '\n')
+                        append("\n", file, start_line, true);
+                }
+            }
+            else if (active)
+            {
+                if (pending.empty())
+                    pending_line = start_line;
+                pending.insert(pending.end(), tokens.begin(), tokens.end());
+            }
+            else if (!logical.empty() && logical.back() == '\n')
+                append("\n", file, start_line, true);
+            for (unsigned i = 0; i < continuations; ++i)
+            {
+                if (active && !is_directive)
+                {
+                    pending.push_back(token("\n", true));
+                    pending.back().line = start_line + i + 1;
+                }
+                else
+                    append("\n", file, start_line + i + 1, true);
+            }
+        }
+        if (comment)
+            fail(line, "unterminated block comment");
+        if (!stack.empty())
+            fail(stack.back().line, "unterminated conditional block");
+        flush();
+    }
+};
+
 } // namespace
 
 void Options::define(std::string_view definition)
@@ -418,81 +669,51 @@ void Options::define(std::string_view definition)
     validate_name(name, 0);
     defines[std::string(name)] =
         eq == std::string_view::npos ? "1" : std::string(definition.substr(eq + 1));
-    for (auto game : { "FOMT", "MFOMT" })
-        for (auto region : { "JP", "US", "EU", "DE" })
-            if (!(std::string_view(game) == "MFOMT" &&
-                  (std::string_view(region) == "EU" || std::string_view(region) == "DE")))
-                if (name == "MARY_" + std::string(game) + "_" + region)
-                {
-                    defines["MARY_" + std::string(game)] = "1";
-                    defines["REGION_" + std::string(region)] = "1";
-                }
 }
 
 Preprocessed preprocess(std::string_view source, const Options &options, const Macros &inherited)
 {
-    auto macros = initial_macros(options, inherited);
-    std::string output;
-    std::vector<Conditional> stack;
-    Tokens pending;
-    bool comment = false;
-    std::size_t line = 0, pending_line = 1;
-    auto flush = [&]
-    {
-        output += render(expand(std::move(pending), macros, pending_line));
-        pending.clear();
-    };
-    while (!source.empty())
-    {
-        const auto start_line = ++line;
-        std::string logical(next_line(source));
-        unsigned continuations = 0;
-        while ((logical.size() >= 2 && logical.substr(logical.size() - 2) == "\\\n") ||
-               (logical.size() >= 3 && logical.substr(logical.size() - 3) == "\\\r\n"))
-        {
-            logical.resize(logical.size() - (logical[logical.size() - 2] == '\r' ? 3 : 2));
-            if (source.empty())
-                break;
-            logical += next_line(source);
-            ++line;
-            ++continuations;
-        }
-        auto tokens = tokenize(logical, comment, start_line);
-        bool active = stack.empty() || stack.back().active;
-        auto first = std::find_if(tokens.begin(), tokens.end(), [](auto &t) { return !t.trivia; });
-        bool is_directive = first != tokens.end() && first->text == "#";
-        if (is_directive)
-        {
-            flush();
-            std::string text;
-            for (++first; first != tokens.end(); ++first)
-                text += first->trivia ? " " : first->text;
-            directive(text, start_line, macros, stack);
-            if (!logical.empty() && logical.back() == '\n')
-                output += '\n';
-        }
-        else if (active)
-        {
-            if (pending.empty())
-                pending_line = start_line;
-            pending.insert(pending.end(), tokens.begin(), tokens.end());
-        }
-        else if (!logical.empty() && logical.back() == '\n')
-            output += '\n';
-        while (continuations--)
-        {
-            if (active && !is_directive)
-                pending.push_back(token("\n", true));
-            else
-                output += '\n';
-        }
-    }
-    if (comment)
-        fail(line, "unterminated block comment");
-    if (!stack.empty())
-        fail(stack.back().line, "unterminated conditional block");
-    flush();
-    return { std::move(output), std::move(macros) };
+    Preprocessing context(nullptr);
+    context.result.macros = initial_macros(options, inherited);
+    context.file(source, {});
+    return std::move(context.result);
+}
+
+Preprocessed preprocess_file(std::string_view source,
+                             const fs::path &path,
+                             const Options &options,
+                             const IncludeOptions &includes,
+                             const Macros &inherited)
+{
+    Preprocessing context(&includes);
+    context.result.macros = initial_macros(options, inherited);
+    context.file(source, path.lexically_normal());
+    return std::move(context.result);
+}
+
+SourcePreamble scan_source_preamble(std::string_view source, const Options &options)
+{
+    Preprocessing context(nullptr, true);
+    context.result.macros = initial_macros(options, {});
+    context.file(source, {});
+    return { std::move(context.result.macros), std::move(context.scanned_includes) };
+}
+
+SourceLine SourceLines::at(std::size_t expanded_line) const
+{
+    if (expanded_line && expanded_line <= lines.size())
+        return lines[expanded_line - 1];
+    if (expanded_line == lines.size() + 1 && !lines.empty())
+        return { lines.back().file, lines.back().line + 1 };
+    return {};
+}
+
+std::string SourceLines::describe(std::size_t expanded_line) const
+{
+    auto origin = at(expanded_line);
+    if (origin.line && !files.at(origin.file).empty())
+        return files.at(origin.file).generic_u8string() + ":" + std::to_string(origin.line);
+    return "line " + std::to_string(expanded_line);
 }
 
 std::string preprocess_charmap(std::string_view source, const Options &options)
@@ -529,4 +750,4 @@ std::string preprocess_charmap(std::string_view source, const Options &options)
     return output;
 }
 
-} // namespace mary
+} // namespace fomtscript

@@ -1,11 +1,11 @@
-#ifndef MARY_SYMBOLS_HH
-#define MARY_SYMBOLS_HH
+#ifndef FOMTSCRIPT_SYMBOLS_HH
+#define FOMTSCRIPT_SYMBOLS_HH
 
 #include "io.hh"
 #include <vector>
 
-namespace mary
+namespace fomtscript
 {
 void generate_symbol_tables(const std::vector<fs::path> &roms, const fs::path &output);
-} // namespace mary
+} // namespace fomtscript
 #endif

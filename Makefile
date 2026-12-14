@@ -1,8 +1,8 @@
 CXX ?= g++
 CXXFLAGS ?= -O2 -Wall -Wextra -Wpedantic
 
-SRCS := $(wildcard src/*.cc)
-HEADERS := $(wildcard src/*.hh)
+SRCS := $(filter-out src/check.cc,$(wildcard src/*.cc))
+HEADERS := $(wildcard src/*.hh) include/script_opcodes.h
 CORE_SRCS := $(filter-out src/main.cc,$(SRCS))
 
 ifeq ($(OS),Windows_NT)
@@ -15,17 +15,17 @@ endif
 
 .PHONY: all check clean
 
-all: mary$(EXE)
+all: fomtscript$(EXE)
 
-mary$(EXE): $(SRCS) $(HEADERS)
+fomtscript$(EXE): $(SRCS) $(HEADERS)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $(SRCS) -o $@ $(LDFLAGS) $(LDLIBS)
 
-mary-check$(EXE): tests/roundtrip.cc $(CORE_SRCS) $(HEADERS)
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 -Isrc tests/roundtrip.cc $(CORE_SRCS) -o $@ $(LDFLAGS) $(LDLIBS)
+fomtscript-check$(EXE): src/check.cc $(CORE_SRCS) $(HEADERS)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 src/check.cc $(CORE_SRCS) -o $@ $(LDFLAGS) $(LDLIBS)
 
-check: mary$(EXE) mary-check$(EXE)
-	./mary$(EXE) --help
-	./mary-check$(EXE)
+check: fomtscript$(EXE) fomtscript-check$(EXE)
+	./fomtscript$(EXE) --help
+	./fomtscript-check$(EXE)
 
 clean:
-	$(RM) mary mary.exe mary-check mary-check.exe
+	$(RM) fomtscript fomtscript.exe fomtscript-check fomtscript-check.exe

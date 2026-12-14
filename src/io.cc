@@ -21,7 +21,7 @@
 #include <unistd.h>
 #endif
 
-namespace mary
+namespace fomtscript
 {
 
 Bytes read_binary(const fs::path &path)
@@ -87,7 +87,7 @@ void write_rom_atomically(const fs::path &path, const Bytes &bytes)
     for (unsigned attempt = 0; attempt < 1000; ++attempt)
     {
         temporary =
-            parent / fs::u8path(path.filename().u8string() + ".mary-" + std::to_string(nonce) +
+            parent / fs::u8path(path.filename().u8string() + ".fomtscript-" + std::to_string(nonce) +
                                 "-" + std::to_string(attempt) + ".tmp");
 #ifdef _WIN32
         auto descriptor = _wopen(
@@ -177,4 +177,4 @@ std::string hex(std::size_t value, unsigned width)
     return text.str();
 }
 
-} // namespace mary
+} // namespace fomtscript

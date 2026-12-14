@@ -1,5 +1,7 @@
 # Mary-C Language and Lossless Workflow
 
+> This document covers the legacy Mary-C syntax and commands. For the current language and table paths, see the [fomtscript README](../README.md).
+
 [English](MARY_C_LANGUAGE.md) | [简体中文](MARY_C_LANGUAGE.zh-CN.md)
 
 Mary-C is the C-shaped frontend for Mary's stack VM. Constructs with genuine C semantics use standard C spelling; VM-only behavior that affects the stack or byte layout uses an explicit `mary_` prefix. `.mary.c` and `.mary.h` receive normal C highlighting, but they are not ISO C and must be compiled by `mary`.

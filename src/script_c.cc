@@ -1,4 +1,4 @@
-#include "mary_c.hh"
+#include "script_c.hh"
 #include "constant_expr.hh"
 #include "lexer.hh"
 #include "low_level.hh"
@@ -7,7 +7,7 @@
 #include <sstream>
 #include <stdexcept>
 
-namespace mary
+namespace fomtscript
 {
 namespace
 {
@@ -46,8 +46,8 @@ bool assignment(std::string_view value)
 class Parser
 {
   public:
-    Parser(std::vector<Token> input, const ConstScope &scope)
-      : tokens(std::move(input))
+    Parser(std::vector<Token> input, const ConstScope &scope, const SourceLines *locations)
+      : tokens(std::move(input), locations)
       , scope(scope)
     {
     }
@@ -61,11 +61,11 @@ class Parser
         while (!tokens.end())
         {
             std::optional<Integer> explicit_id;
-            if (tokens.eat("mary_script"))
+            if (tokens.eat("script"))
             {
                 tokens.require("(");
                 if (tokens.peek().kind != TokenKind::Integer)
-                    tokens.error("mary_script requires an unsigned integer ID");
+                    tokens.error("script requires an unsigned integer ID");
                 explicit_id = tokens.take().integer;
                 if (*explicit_id < 0 || *explicit_id > UINT32_MAX)
                     tokens.error("script ID exceeds VM space");
@@ -82,10 +82,10 @@ class Parser
             else
             {
                 if (!table)
-                    tokens.error("plain definitions require a mary_script_table");
+                    tokens.error("plain definitions require a script_table");
                 auto found = table->ids.find(name);
                 if (found == table->ids.end())
-                    tokens.error("script is not present in mary_script_table: " + name);
+                    tokens.error("script is not present in script_table: " + name);
                 id = found->second;
             }
             if (!ids.insert(id).second || !names.insert(name).second)
@@ -94,13 +94,16 @@ class Parser
             if (!text.first.empty())
             {
                 if (!result.empty())
-                    tokens.error("mary_text_table may belong to only one script per source file");
+                    tokens.error("file-level text declarations may belong to only one script per source file");
                 body.insert(body.begin(), text.first.begin(), text.first.end());
             }
             validate_calls(body, scope);
             const bool raw = body.size() == 1 && body[0].kind == Statement::Ir;
             auto compiled = compile_script(std::move(body), scope);
             auto text_names = text.second;
+            std::vector<std::size_t> text_lines;
+            for (const auto &text_name : text_names)
+                text_lines.push_back(text_positions.at(text_name));
             if (raw)
                 for (std::size_t i = 0; i < compiled.strings.size(); ++i)
                 {
@@ -111,7 +114,8 @@ class Parser
                     symbol << i;
                     text_names.push_back(symbol.str());
                 }
-            result.push_back({ id, std::move(name), std::move(compiled), std::move(text_names) });
+            result.push_back({ id, std::move(name), std::move(compiled), std::move(text_names),
+                               std::move(text_lines) });
         }
         return result;
     }
@@ -119,8 +123,9 @@ class Parser
   private:
     Tokens tokens;
     const ConstScope &scope;
+    std::map<std::string, std::size_t> text_positions;
     // true means switch; false means loop. This distinguishes C break from
-    // the explicit cross-loop mary_break_switch form.
+    // the explicit cross-loop script_break_switch form.
     std::vector<bool> controls;
     std::vector<std::map<std::string, std::optional<Constant>>> constants{ 1 };
 
@@ -142,11 +147,11 @@ class Parser
             });
     }
 
-    std::pair<std::string, Expr> text_declaration(bool require_const = true)
+    std::pair<std::string, Expr> text_declaration()
     {
-        if (require_const)
-            tokens.require("const");
+        tokens.require("const");
         tokens.require("char");
+        const auto line = tokens.peek().line;
         auto name = tokens.identifier();
         tokens.require("[");
         tokens.require("]");
@@ -160,6 +165,8 @@ class Parser
             bytes.insert(bytes.end(), part.bytes.begin(), part.bytes.end());
         }
         tokens.require(";");
+        if (!text_positions.emplace(name, line).second)
+            tokens.error("duplicate text declaration");
         return { std::move(name), Expr::string(std::move(bytes)) };
     }
 
@@ -167,54 +174,15 @@ class Parser
     {
         std::vector<Statement> result;
         std::vector<std::string> names;
-        if (!tokens.eat("mary_text_table"))
-            return { result, names };
-        tokens.require("{");
-        std::map<std::string, Expr> declarations;
-        if (tokens.is("const"))
+        while (tokens.is("const"))
         {
-            while (!tokens.eat("}"))
-            {
-                auto declaration = text_declaration();
-                names.push_back(declaration.first);
-                if (!declarations.emplace(declaration.first, std::move(declaration.second)).second)
-                    tokens.error("duplicate text declaration");
-            }
-            tokens.eat(";");
-        }
-        else
-        {
-            std::set<std::string> used;
-            while (!tokens.eat("}"))
-            {
-                auto name = tokens.identifier();
-                if (!used.insert(name).second)
-                    tokens.error("duplicate text slot");
-                names.push_back(std::move(name));
-                if (!tokens.eat(",") && !tokens.is("}"))
-                    tokens.error("expected ',' or '}' after text slot");
-            }
-            tokens.eat(";");
-            while (tokens.eat("const"))
-            {
-                auto declaration = text_declaration(false);
-                if (!declarations.emplace(declaration.first, std::move(declaration.second)).second)
-                    tokens.error("duplicate text declaration");
-            }
-        }
-        for (auto &name : names)
-        {
-            auto found = declarations.find(name);
-            if (found == declarations.end())
-                tokens.error("text has a slot but no declaration: " + name);
+            auto declaration = text_declaration();
+            names.push_back(declaration.first);
             Statement statement;
             statement.kind = Statement::Constants;
-            statement.declarations.emplace_back(name, std::move(found->second));
+            statement.declarations.emplace_back(std::move(declaration));
             result.push_back(std::move(statement));
-            declarations.erase(found);
         }
-        if (!declarations.empty())
-            tokens.error("text declaration has no table slot");
         return { std::move(result), std::move(names) };
     }
 
@@ -228,7 +196,7 @@ class Parser
             if (tokens.end())
                 tokens.error("unterminated block");
             if (sequence_terminates(result))
-                tokens.error("unreachable statement after return or break");
+                tokens.error("unreachable statement after return, break or goto");
             result.push_back(stmt());
         }
         constants.pop_back();
@@ -288,7 +256,15 @@ class Parser
 
     Statement stmt()
     {
-        if (tokens.eat("mary_ir"))
+        const auto line = tokens.peek().line;
+        auto result = statement();
+        result.source_line = line;
+        return result;
+    }
+
+    Statement statement()
+    {
+        if (tokens.eat("script_ir"))
         {
             Statement result;
             result.kind = Statement::Ir;
@@ -331,6 +307,7 @@ class Parser
             controls.push_back(false);
             result.body = block();
             controls.pop_back();
+            result.condition_line = tokens.peek().line;
             tokens.require("while");
             result.expression = parenthesized();
             tokens.require(";");
@@ -341,11 +318,16 @@ class Parser
             constants.emplace_back();
             result.kind = Statement::For;
             tokens.require("(");
+            const auto init_line = tokens.peek().line;
             result.clauses.push_back(tokens.eat("int") ? declarations(false) : simple());
+            result.clauses.back().source_line = init_line;
             tokens.require(";");
+            result.condition_line = tokens.peek().line;
             result.expression = expression();
             tokens.require(";");
+            const auto update_line = tokens.peek().line;
             result.clauses.push_back(simple());
+            result.clauses.back().source_line = update_line;
             tokens.require(")");
             controls.push_back(false);
             result.body = block();
@@ -353,10 +335,10 @@ class Parser
             constants.pop_back();
             return result;
         }
-        if (tokens.is("switch") || tokens.is("mary_switch_compact"))
+        if (tokens.is("switch") || tokens.is("script_switch_compact"))
         {
             result.kind = Statement::Switch;
-            result.compact = tokens.take().text == "mary_switch_compact";
+            result.compact = tokens.take().text == "script_switch_compact";
             result.expression = parenthesized();
             tokens.require("{");
             constants.emplace_back();
@@ -377,12 +359,12 @@ class Parser
                     c.kind = SwitchCase::Default;
                     tokens.require(":");
                 }
-                else if (tokens.eat("mary_implicit_default"))
+                else if (tokens.eat("script_implicit_default"))
                 {
                     c.kind = SwitchCase::ImplicitDefault;
                     tokens.require(":");
                 }
-                else if (tokens.eat("mary_dead_jump"))
+                else if (tokens.eat("script_dead_jump"))
                 {
                     c.kind = SwitchCase::DeadJump;
                     tokens.require(":");
@@ -390,12 +372,12 @@ class Parser
                 else
                     tokens.error("expected case/default label");
                 while (!tokens.is("}") && !tokens.is("case") && !tokens.is("default") &&
-                       !tokens.is("mary_implicit_default") && !tokens.is("mary_dead_jump"))
+                       !tokens.is("script_implicit_default") && !tokens.is("script_dead_jump"))
                 {
                     if (tokens.end())
                         tokens.error("unterminated switch");
                     if (sequence_terminates(c.body))
-                        tokens.error("unreachable statement after return or break");
+                        tokens.error("unreachable statement after return, break or goto");
                     c.body.push_back(stmt());
                 }
                 c.fallthrough = (c.kind == SwitchCase::Values || c.kind == SwitchCase::Default) &&
@@ -404,6 +386,14 @@ class Parser
             }
             controls.pop_back();
             constants.pop_back();
+            return result;
+        }
+        if (tokens.eat("goto"))
+        {
+            tokens.require("*");
+            result.kind = Statement::JumpIndirect;
+            result.expression = expression();
+            tokens.require(";");
             return result;
         }
         if (tokens.eat("return"))
@@ -419,15 +409,15 @@ class Parser
             tokens.require(";");
             return result;
         }
-        if (tokens.eat("mary_break_switch"))
+        if (tokens.eat("script_break_switch"))
         {
             if (std::find(controls.begin(), controls.end(), true) == controls.end())
-                tokens.error("mary_break_switch requires an enclosing switch");
+                tokens.error("script_break_switch requires an enclosing switch");
             result.kind = Statement::Break;
             tokens.require(";");
             return result;
         }
-        if (tokens.eat("mary_nodisc"))
+        if (tokens.eat("script_nodisc"))
         {
             tokens.require("(");
             result = assignment_statement();
@@ -594,22 +584,35 @@ void validate_calls(const std::vector<Statement> &body, const ConstScope &scope)
     }
 }
 
-std::vector<NamedScript> parse_mary_c(std::string_view source,
+std::vector<NamedScript> parse_script_c(std::string_view source,
                                       const Options &options,
                                       const ConstScope &scope,
                                       const ScriptTable *scripts,
                                       const Charmap *map)
 {
+    return parse_script_c(preprocess(source, options, scope.macros), scope, scripts, map);
+}
+
+std::vector<NamedScript> parse_script_c(const Preprocessed &source,
+                                     const ConstScope &scope,
+                                     const ScriptTable *scripts,
+                                     const Charmap *map)
+{
     auto combined = scope;
     if (scripts)
         scripts->add_constants(combined);
-    auto processed = preprocess(source, options, combined.macros);
-    return Parser(lex(processed.text, map), combined).scripts(scripts);
+    return Parser(lex(source.text, map, false, &source.locations), combined, &source.locations)
+        .scripts(scripts);
 }
 
 std::vector<std::string> discover_script_names(std::string_view source, const Options &options)
 {
-    auto tokens = lex(preprocess(source, options).text);
+    return discover_script_names(preprocess(source, options));
+}
+
+std::vector<std::string> discover_script_names(const Preprocessed &source)
+{
+    auto tokens = lex(source.text, nullptr, false, &source.locations);
     std::vector<std::string> names;
     for (std::size_t i = 0; i + 5 < tokens.size(); ++i)
         if (tokens[i].text == "void" && tokens[i + 1].kind == TokenKind::Identifier &&
@@ -619,4 +622,4 @@ std::vector<std::string> discover_script_names(std::string_view source, const Op
     return names;
 }
 
-} // namespace mary
+} // namespace fomtscript

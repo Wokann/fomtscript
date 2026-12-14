@@ -1,5 +1,7 @@
 # Mary-C 语言与无损工作流
 
+> 本文保留旧版 Mary-C 的语法及命令。当前版本的用法与表路径见 [fomtscript 中文说明](../README.zh-CN.md)。
+
 [English](MARY_C_LANGUAGE.md) | [简体中文](MARY_C_LANGUAGE.zh-CN.md)
 
 Mary-C 是 Mary 虚拟栈脚本的 C 形前端。能与 C 保持相同语义的部分使用标准 C 写法；虚拟机独有且会影响栈或字节布局的行为使用 `mary_` 前缀。`.mary.c`、`.mary.h` 可以获得常见编辑器的 C 高亮，但不是 ISO C，必须由 `mary` 编译。

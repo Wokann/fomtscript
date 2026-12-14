@@ -4,7 +4,7 @@
 #include <sstream>
 #include <stdexcept>
 
-namespace mary
+namespace fomtscript
 {
 namespace
 {
@@ -39,6 +39,7 @@ const std::map<std::string, Op> names{ { "Assign", Op::Assign },
                                        { "Bne", Op::Bne },
                                        { "Bge", Op::Bge },
                                        { "Bgt", Op::Bgt },
+                                       { "JmpIndirect", Op::JmpIndirect },
                                        { "Call", Op::Call },
                                        { "Switch", Op::Switch },
                                        { "Exit", Op::Exit },
@@ -152,4 +153,4 @@ std::string format_ir(const Script &script, unsigned indent, const Charmap *map)
     return out.str();
 }
 
-} // namespace mary
+} // namespace fomtscript

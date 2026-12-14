@@ -1,10 +1,10 @@
-#ifndef MARY_AST_HH
-#define MARY_AST_HH
+#ifndef FOMTSCRIPT_AST_HH
+#define FOMTSCRIPT_AST_HH
 
 #include "const_scope.hh"
 #include <functional>
 
-namespace mary
+namespace fomtscript
 {
 
 struct Expr
@@ -46,6 +46,7 @@ struct Statement
         For,
         DoWhile,
         Switch,
+        JumpIndirect,
         JumpNext,
         Break,
         Exit,
@@ -59,6 +60,8 @@ struct Statement
     std::size_t switch_id = 0;
     bool compact = false;
     Script raw_ir;
+    std::size_t source_line = 0;
+    std::size_t condition_line = 0;
 };
 
 struct SwitchCase
@@ -81,5 +84,5 @@ bool sequence_terminates(const std::vector<Statement> &statements);
 bool statement_terminates(const Statement &statement);
 Script compile_script(std::vector<Statement> statements, const ConstScope &scope);
 
-} // namespace mary
+} // namespace fomtscript
 #endif

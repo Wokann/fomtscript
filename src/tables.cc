@@ -4,9 +4,10 @@
 
 #include <algorithm>
 #include <cctype>
+#include <limits>
 #include <stdexcept>
 
-namespace mary
+namespace fomtscript
 {
 namespace
 {
@@ -17,7 +18,7 @@ Integer expression(Tokens &tokens, const ConstScope &scope, std::string_view end
     unsigned nesting = 0;
     while (!tokens.end())
     {
-        if (!nesting && tokens.is(ending))
+        if (!nesting && (tokens.is(ending) || (ending == "," && tokens.is("}"))))
             break;
         if (tokens.is("("))
             ++nesting;
@@ -60,7 +61,7 @@ void metadata(Tokens &tokens, ConstScope &scope)
     tokens.require("(");
     auto comma = [&] { tokens.require(","); };
     auto number = [&] { return expression(tokens, scope, ","); };
-    if (name == "mary_type_subset")
+    if (name == "script_type_subset")
     {
         auto child = known_type(tokens, scope);
         comma();
@@ -70,7 +71,7 @@ void metadata(Tokens &tokens, ConstScope &scope)
         if (!scope.type_subsets.emplace(child, parent).second)
             tokens.error("duplicate type subset");
     }
-    else if (name == "mary_typed_identity")
+    else if (name == "script_typed_identity")
     {
         auto type = known_type(tokens, scope);
         comma();
@@ -81,7 +82,7 @@ void metadata(Tokens &tokens, ConstScope &scope)
         scope.typed_identities[wrapper] = type;
         scope.identity_names[type] = wrapper;
     }
-    else if (name == "mary_var_type")
+    else if (name == "script_var_type")
     {
         auto variable = tokens.identifier();
         comma();
@@ -91,7 +92,7 @@ void metadata(Tokens &tokens, ConstScope &scope)
         auto type = known_type(tokens, scope);
         insert_unique(scope.variable_types, *value, type, tokens);
     }
-    else if (name == "mary_callable_return_type_when")
+    else if (name == "script_return_type_when")
     {
         auto callable = tokens.identifier();
         comma();
@@ -103,7 +104,7 @@ void metadata(Tokens &tokens, ConstScope &scope)
         insert_unique(
             scope.dependent_return_types, std::make_tuple(callable, index, value), type, tokens);
     }
-    else if (name == "mary_callable_parameter_type_when")
+    else if (name == "script_parameter_type_when")
     {
         auto callable = tokens.identifier();
         comma();
@@ -119,7 +120,7 @@ void metadata(Tokens &tokens, ConstScope &scope)
                       type,
                       tokens);
     }
-    else if (name == "mary_callable_return_type_when_callable")
+    else if (name == "script_return_type_when_callable")
     {
         auto callable = tokens.identifier();
         comma();
@@ -205,39 +206,59 @@ std::vector<std::optional<std::string>> ordered_slots(Tokens &tokens)
 
 ConstScope parse_constant_header(std::string_view source, const Options &options)
 {
-    auto processed = preprocess(source, options);
-    Tokens tokens(lex(processed.text));
+    return parse_constant_header(preprocess(source, options));
+}
+
+ConstScope parse_constant_header(const Preprocessed &source)
+{
+    Tokens tokens(lex(source.text, nullptr, false, &source.locations), &source.locations);
     ConstScope scope;
-    scope.macros = std::move(processed.macros);
+    scope.macros = source.macros;
     std::set<std::pair<std::string, Integer>> values;
     while (!tokens.end())
     {
-        if (!tokens.eat("typedef"))
+        const bool alias = tokens.eat("typedef");
+        if (!alias && !tokens.is("enum"))
         {
             metadata(tokens, scope);
             continue;
         }
-        if (tokens.eat("int"))
+        if (alias && tokens.eat("int"))
         {
             scope.user_types.insert(tokens.identifier());
             tokens.require(";");
             continue;
         }
         tokens.require("enum");
-        auto type = tokens.identifier();
-        scope.user_types.insert(type);
+        std::string type;
+        if (alias || !tokens.is("{"))
+        {
+            type = tokens.identifier();
+            scope.user_types.insert(type);
+        }
         tokens.require("{");
+        Integer value = -1;
         while (!tokens.eat("}"))
         {
             auto name = tokens.identifier();
-            tokens.require("=");
-            auto value = expression(tokens, scope, ",");
-            tokens.require(",");
-            if (!values.emplace(type, value).second)
-                tokens.error("enum assigns the same value twice");
-            scope.add_typed_constant(type, name, value);
+            if (tokens.eat("="))
+                value = expression(tokens, scope, ",");
+            else if (value == std::numeric_limits<Integer>::max())
+                tokens.error("enum value overflow");
+            else
+                ++value;
+            if (type.empty())
+                scope.constants[name] = value;
+            else
+            {
+                if (!values.emplace(type, value).second)
+                    tokens.error("enum assigns the same value twice");
+                scope.add_typed_constant(type, name, value);
+            }
+            if (!tokens.eat(",") && !tokens.is("}"))
+                tokens.error("expected ',' or '}' after enumerator");
         }
-        if (tokens.identifier() != type)
+        if (alias && tokens.identifier() != type)
             tokens.error("enum closing type differs from its opening type");
         tokens.require(";");
     }
@@ -248,15 +269,19 @@ CallableTable parse_callable_table(std::string_view source,
                                    const Options &options,
                                    const ConstScope &scope)
 {
-    auto processed = preprocess(source, options, scope.macros);
-    Tokens tokens(lex(processed.text));
-    tokens.require("mary_callable_table");
+    return parse_callable_table(preprocess(source, options, scope.macros), scope);
+}
+
+CallableTable parse_callable_table(const Preprocessed &source, const ConstScope &scope)
+{
+    Tokens tokens(lex(source.text, nullptr, false, &source.locations), &source.locations);
+    tokens.require("script_callable_table");
     CallableTable result;
     result.scope = scope;
     std::set<std::string> names;
     if (tokens.is("{"))
     {
-        result.name = "MARY_CALLABLES";
+        result.name = "SCRIPT_CALLABLES";
         auto slots = ordered_slots(tokens);
         std::map<std::string, Callable> declarations;
         while (!tokens.end())
@@ -291,14 +316,14 @@ CallableTable parse_callable_table(std::string_view source,
         tokens.require("{");
         while (!tokens.eat("}"))
         {
-            if (tokens.eat("mary_unknown"))
+            if (tokens.eat("script_unknown"))
             {
                 tokens.require("(");
                 tokens.identifier();
                 tokens.require(")");
                 tokens.require(";");
             }
-            else if (tokens.eat("mary_reserved"))
+            else if (tokens.eat("script_reserved"))
             {
                 tokens.require("(");
                 tokens.require(")");
@@ -345,13 +370,18 @@ ScriptTable ScriptTable::from_slots(std::vector<std::optional<std::string>> slot
 void ScriptTable::add_constants(ConstScope &scope) const
 {
     for (auto &entry : ids)
-        scope.add_typed_constant("MaryScriptId", entry.first, entry.second);
+        scope.add_typed_constant("ScriptId", entry.first, entry.second);
 }
 
 ScriptTable parse_script_table(std::string_view source, const Options &options)
 {
-    Tokens tokens(lex(preprocess(source, options).text));
-    tokens.require("mary_script_table");
+    return parse_script_table(preprocess(source, options));
+}
+
+ScriptTable parse_script_table(const Preprocessed &source)
+{
+    Tokens tokens(lex(source.text, nullptr, false, &source.locations), &source.locations);
+    tokens.require("script_table");
     auto result = ScriptTable::from_slots(ordered_slots(tokens));
     if (!tokens.end())
         tokens.error("unexpected text after script table");
@@ -368,8 +398,13 @@ ScriptTable ScriptSymbols::script_table() const
 
 ScriptSymbols parse_text_name_table(std::string_view source, const Options &options)
 {
-    Tokens tokens(lex(preprocess(source, options).text));
-    tokens.require("mary_script_symbols");
+    return parse_text_name_table(preprocess(source, options));
+}
+
+ScriptSymbols parse_text_name_table(const Preprocessed &source)
+{
+    Tokens tokens(lex(source.text, nullptr, false, &source.locations), &source.locations);
+    tokens.require("script_symbols");
     tokens.require("{");
     ScriptSymbols result;
     std::set<std::string> names;
@@ -387,7 +422,7 @@ ScriptSymbols parse_text_name_table(std::string_view source, const Options &opti
             std::set<std::string> text_names;
             while (!tokens.eat("}"))
             {
-                if (tokens.eat("mary_local_type"))
+                if (tokens.eat("script_local_type"))
                 {
                     tokens.require("(");
                     auto local = tokens.identifier();
@@ -423,4 +458,4 @@ ScriptSymbols parse_text_name_table(std::string_view source, const Options &opti
     return result;
 }
 
-} // namespace mary
+} // namespace fomtscript

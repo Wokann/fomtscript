@@ -1,11 +1,11 @@
-#ifndef MARY_IO_HH
-#define MARY_IO_HH
+#ifndef FOMTSCRIPT_IO_HH
+#define FOMTSCRIPT_IO_HH
 
 #include "ir.hh"
 #include <filesystem>
 #include <string>
 
-namespace mary
+namespace fomtscript
 {
 namespace fs = std::filesystem;
 Bytes read_binary(const fs::path &path);
@@ -16,5 +16,5 @@ void write_rom_atomically(const fs::path &path, const Bytes &bytes);
 std::string assembler_path(const fs::path &path);
 std::string makefile_path(const fs::path &path);
 std::string hex(std::size_t value, unsigned width = 0);
-} // namespace mary
+} // namespace fomtscript
 #endif

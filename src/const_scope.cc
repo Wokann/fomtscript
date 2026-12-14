@@ -1,7 +1,7 @@
 #include "const_scope.hh"
 #include <stdexcept>
 
-namespace mary
+namespace fomtscript
 {
 
 std::optional<Integer> ConstScope::integer_constant(std::string_view name) const
@@ -91,4 +91,4 @@ void ConstScope::validate_callable_metadata() const
     }
 }
 
-} // namespace mary
+} // namespace fomtscript

@@ -1,5 +1,5 @@
-#ifndef MARY_CHARMAP_HH
-#define MARY_CHARMAP_HH
+#ifndef FOMTSCRIPT_CHARMAP_HH
+#define FOMTSCRIPT_CHARMAP_HH
 
 #include "ir.hh"
 #include <map>
@@ -9,7 +9,7 @@
 #include <string_view>
 #include <utility>
 
-namespace mary
+namespace fomtscript
 {
 
 class Charmap
@@ -33,5 +33,5 @@ class Charmap
     std::size_t max_text_bytes = 0;
 };
 
-} // namespace mary
+} // namespace fomtscript
 #endif

@@ -1,5 +1,5 @@
-#ifndef MARY_ROM_IMPORT_HH
-#define MARY_ROM_IMPORT_HH
+#ifndef FOMTSCRIPT_ROM_IMPORT_HH
+#define FOMTSCRIPT_ROM_IMPORT_HH
 
 #include "ir.hh"
 #include <array>
@@ -7,7 +7,7 @@
 #include <string>
 #include <utility>
 
-namespace mary
+namespace fomtscript
 {
 
 constexpr std::size_t gba_rom_base = 0x08000000;
@@ -76,5 +76,5 @@ std::size_t infer_pointer_count(const Bytes &rom, const ScriptLayout &layout);
 std::optional<std::pair<std::size_t, std::uint32_t>> pointer_extension_conflict(const Bytes &rom,
                                                                                 Range range);
 
-} // namespace mary
+} // namespace fomtscript
 #endif

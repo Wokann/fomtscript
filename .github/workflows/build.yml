@@ -20,8 +20,13 @@ jobs:
       - run: make -j4 check CXXFLAGS="-O2 -Wall -Wextra -Wpedantic -Werror"
       - uses: actions/upload-artifact@v7
         with:
-          name: mary-${{ runner.os }}-${{ runner.arch }}
-          path: mary
+          name: fomtscript-${{ runner.os }}-${{ runner.arch }}
+          path: |
+            fomtscript
+            include/
+            charmap.txt
+            README.md
+            README.zh-CN.md
           if-no-files-found: error
 
   windows:
@@ -37,6 +42,11 @@ jobs:
         run: make -j4 check CXXFLAGS="-O2 -Wall -Wextra -Wpedantic -Werror"
       - uses: actions/upload-artifact@v7
         with:
-          name: mary-Windows-X64
-          path: mary.exe
+          name: fomtscript-Windows-X64
+          path: |
+            fomtscript.exe
+            include/
+            charmap.txt
+            README.md
+            README.zh-CN.md
           if-no-files-found: error

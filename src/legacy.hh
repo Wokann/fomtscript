@@ -1,9 +1,9 @@
-#ifndef MARY_LEGACY_HH
-#define MARY_LEGACY_HH
+#ifndef FOMTSCRIPT_LEGACY_HH
+#define FOMTSCRIPT_LEGACY_HH
 
-#include "mary_c.hh"
+#include "script_c.hh"
 
-namespace mary
+namespace fomtscript
 {
 struct LegacyContext
 {
@@ -14,5 +14,5 @@ LegacyContext parse_legacy(std::string_view source,
                            const Charmap *map = nullptr,
                            const ConstScope &scope = {},
                            bool allow_scripts = true);
-} // namespace mary
+} // namespace fomtscript
 #endif

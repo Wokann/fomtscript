@@ -10,7 +10,7 @@
 #include <sstream>
 #include <stdexcept>
 
-namespace mary
+namespace fomtscript
 {
 namespace
 {
@@ -91,7 +91,7 @@ std::vector<Block> split(const std::vector<Instruction> &code)
         {
             current.push_back(ins);
             if (ins.op == Op::Discard || ins.op == Op::Exit ||
-                (ins.op >= Op::Jmp && ins.op <= Op::Bgt))
+                (ins.op >= Op::Jmp && ins.op <= Op::JmpIndirect))
                 flush();
         }
         ++at;
@@ -103,7 +103,7 @@ std::vector<Block> split(const std::vector<Instruction> &code)
 Integer displacement(Op op)
 {
     if ((op >= Op::Assign && op <= Op::LogicalOr) || op == Op::Cmp || op == Op::PopVar ||
-        op == Op::Discard || (op >= Op::Blt && op <= Op::Bgt) || op == Op::Switch)
+        op == Op::Discard || (op >= Op::Blt && op <= Op::JmpIndirect) || op == Op::Switch)
         return -1;
     if (op == Op::PushVar || op == Op::PushInt || op == Op::Dupe)
         return 1;
@@ -247,4 +247,4 @@ std::string analyse_callable_shapes(const Bytes &rom)
     return output.str();
 }
 
-} // namespace mary
+} // namespace fomtscript

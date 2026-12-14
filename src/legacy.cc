@@ -3,7 +3,7 @@
 #include "low_level.hh"
 #include <stdexcept>
 
-namespace mary
+namespace fomtscript
 {
 namespace
 {
@@ -297,6 +297,12 @@ struct Parser
         }
         if (tokens.eat("jump"))
         {
+            if (tokens.eat("indirect"))
+            {
+                s.kind = Statement::JumpIndirect;
+                s.expression = expression();
+                return s;
+            }
             tokens.require("next");
             s.kind = Statement::JumpNext;
             return s;
@@ -345,4 +351,4 @@ LegacyContext parse_legacy(std::string_view source,
     return Parser(lex(source, map, true), scope, allow_scripts).program();
 }
 
-} // namespace mary
+} // namespace fomtscript

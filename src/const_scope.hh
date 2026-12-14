@@ -1,5 +1,5 @@
-#ifndef MARY_CONST_SCOPE_HH
-#define MARY_CONST_SCOPE_HH
+#ifndef FOMTSCRIPT_CONST_SCOPE_HH
+#define FOMTSCRIPT_CONST_SCOPE_HH
 
 #include "ir.hh"
 #include "preprocessor.hh"
@@ -10,7 +10,7 @@
 #include <tuple>
 #include <variant>
 
-namespace mary
+namespace fomtscript
 {
 
 struct ValueType
@@ -79,5 +79,5 @@ struct ConstScope
     void validate_callable_metadata() const;
 };
 
-} // namespace mary
+} // namespace fomtscript
 #endif

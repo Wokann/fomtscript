@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace mary
+namespace fomtscript
 {
 namespace
 {
@@ -353,4 +353,4 @@ Integer evaluate_constant(std::string_view input,
     return Expression(input, lookup, undefined_is_zero).parse();
 }
 
-} // namespace mary
+} // namespace fomtscript

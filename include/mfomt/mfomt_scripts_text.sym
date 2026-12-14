@@ -1,6 +1,6 @@
 // MFoMT-only decompiler symbols. Post-preprocess positions are IDs; only US/JP differs here.
 
-mary_script_symbols
+script_symbols
 {
     NULL,
 
@@ -30,7 +30,7 @@ mary_script_symbols
     // Script ID: 0005
     EventScript_FarmEvent_Foal_OfferToPlayer
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FarmEvent_Foal_OfferToPlayer_Barley_RequestIntroduction,
         gText_FarmEvent_Foal_OfferToPlayer_Barley_ExplainsFoalNeedsHome,
         gText_FarmEvent_Foal_OfferToPlayer_Barley_DeclineRetry,
@@ -1251,7 +1251,7 @@ mary_script_symbols
     // Script ID: 0113
     EventScript_LocationTransition_EnterZackHouseWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterZackHouseWithEventDispatch_DoorIsLocked,
     },
 
@@ -1274,7 +1274,7 @@ mary_script_symbols
     // Script ID: 0116
     EventScript_LocationTransition_EnterKaiRestaurantWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterKaiRestaurantWithEventDispatch_DoorIsLocked,
     },
 
@@ -1359,7 +1359,7 @@ mary_script_symbols
     // Script ID: 0131
     EventScript_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickAsksWhereYouAreGoing,
         gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_LilliaSaysUpstairsIsNotCleaned,
         gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysUpstairsIsNotTidied,
@@ -1442,7 +1442,7 @@ mary_script_symbols
     // Script ID: 0144
     EventScript_LocationTransition_EnterBehindChurchWithAccessGuard
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterBehindChurchWithAccessGuard_DoorIsLocked,
     },
 
@@ -1460,8 +1460,8 @@ mary_script_symbols
     // Script ID: 0147
     EventScript_LocationInteraction_ChurchConfessional
     {
-        mary_local_type(var_3, MaryBool),
-        mary_local_type(var_2, MaryBool),
+        script_local_type(var_3, Bool),
+        script_local_type(var_2, Bool),
         gText_LocationInteraction_ChurchConfessional_InitialServicePrompt,
         gText_LocationInteraction_ChurchConfessional_FollowupConcernPrompt,
         gText_LocationInteraction_ChurchConfessional_ChoiceRemoveCursedTool,
@@ -1756,7 +1756,7 @@ mary_script_symbols
     // Script ID: 0188
     EventScript_LocationTransition_EnterGotzHouseWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterGotzHouseWithEventDispatch_DoorIsLocked,
     },
 
@@ -1895,7 +1895,7 @@ mary_script_symbols
     // Script ID: 0214
     EventScript_LocationTransition_EnterSupermarketBackRoomWithAccessGuard
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterSupermarketBackRoomWithAccessGuard_DoorIsLocked,
     },
 
@@ -1919,56 +1919,56 @@ mary_script_symbols
     // Script ID: 0218
     EventScript_LocationInteraction_InspectChickenCoopChickenSlot01FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectChickenCoopChickenSlot01FeedBox,
     },
 
     // Script ID: 0219
     EventScript_LocationInteraction_InspectChickenCoopChickenSlot02FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectChickenCoopChickenSlot02FeedBox,
     },
 
     // Script ID: 0220
     EventScript_LocationInteraction_InspectChickenCoopChickenSlot03FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectChickenCoopChickenSlot03FeedBox,
     },
 
     // Script ID: 0221
     EventScript_LocationInteraction_InspectChickenCoopChickenSlot04FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectChickenCoopChickenSlot04FeedBox,
     },
 
     // Script ID: 0222
     EventScript_LocationInteraction_InspectChickenCoopChickenSlot05FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectChickenCoopChickenSlot05FeedBox,
     },
 
     // Script ID: 0223
     EventScript_LocationInteraction_InspectChickenCoopChickenSlot06FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectChickenCoopChickenSlot06FeedBox,
     },
 
     // Script ID: 0224
     EventScript_LocationInteraction_InspectChickenCoopChickenSlot07FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectChickenCoopChickenSlot07FeedBox,
     },
 
     // Script ID: 0225
     EventScript_LocationInteraction_InspectChickenCoopChickenSlot08FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectChickenCoopChickenSlot08FeedBox,
     },
 
@@ -1981,8 +1981,8 @@ mary_script_symbols
     // Script ID: 0227
     EventScript_LocationInteraction_InspectChickenCoopSouthIncubator
     {
-        mary_local_type(var_5, MaryBool),
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_5, Bool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectChickenCoopSouthIncubator_InspectChickenCoopSouthIncubatorEggAlreadyPresent,
         gText_LocationInteraction_InspectChickenCoopSouthIncubator_InspectChickenCoopSouthIncubatorInstructions,
         gText_LocationInteraction_InspectChickenCoopSouthIncubator_InspectChickenCoopSouthIncubatorCannotPlaceEgg,
@@ -1991,8 +1991,8 @@ mary_script_symbols
     // Script ID: 0228
     EventScript_LocationInteraction_InspectChickenCoopNorthIncubator
     {
-        mary_local_type(var_4, MaryBool),
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_4, Bool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectChickenCoopNorthIncubator_InspectChickenCoopNorthIncubatorEggAlreadyPresent,
         gText_LocationInteraction_InspectChickenCoopNorthIncubator_InspectChickenCoopNorthIncubatorInstructions,
         gText_LocationInteraction_InspectChickenCoopNorthIncubator_InspectChickenCoopNorthIncubatorCannotPlaceEgg,
@@ -2001,7 +2001,7 @@ mary_script_symbols
     // Script ID: 0229
     EventScript_LocationInteraction_InspectMayonnaiseMaker
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectMayonnaiseMaker,
     },
 
@@ -2125,7 +2125,7 @@ mary_script_symbols
     // Script ID: 0246
     EventScript_NPCEvent_Doctor_BlocksClinicUpstairsAccess
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_NPCEvent_Doctor_BlocksClinicUpstairsAccess,
     },
 
@@ -2137,14 +2137,14 @@ mary_script_symbols
     // Script ID: 0248
     EventScript_LocationInteraction_ClinicDoctorRoomLocked
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_ClinicDoctorRoomLocked,
     },
 
     // Script ID: 0249
     EventScript_LocationInteraction_ClinicElliRoomLocked
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_ClinicElliRoomLocked,
     },
 
@@ -2238,14 +2238,14 @@ mary_script_symbols
     // Script ID: 0267
     EventScript_LocationInteraction_InnAnnRoomLocked
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InnAnnRoomLocked,
     },
 
     // Script ID: 0268
     EventScript_LocationInteraction_InnDougRoomLocked
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InnDougRoomLocked,
     },
 
@@ -2309,7 +2309,7 @@ mary_script_symbols
     // Script ID: 0280
     EventScript_LocationTransition_EnterInnBackRoomWithEventDispatch
     {
-        mary_local_type(var_6, MaryBool),
+        script_local_type(var_6, Bool),
         gText_LocationTransition_EnterInnBackRoomWithEventDispatch_DoorIsLocked,
         gText_LocationTransition_EnterInnBackRoomWithEventDispatch_DougBlocksUnauthorizedEntry,
     },
@@ -2383,7 +2383,7 @@ mary_script_symbols
     // Script ID: 0294
     EventScript_TV_Shopping_PhoneOrder
     {
-        mary_local_type(var_1, MaryTVShoppingPhoneOrderOutcome),
+        script_local_type(var_1, TVShoppingPhoneOrderOutcome),
         gText_TV_Shopping_PhoneOrder_PendingOrderAwaitingDelivery,
         gText_TV_Shopping_PhoneOrder_PhoneInspection,
         gText_TV_Shopping_PhoneOrder_PhoneCallCostPrompt,
@@ -2464,7 +2464,7 @@ mary_script_symbols
     // Script ID: 0301
     EventScript_NPCEvent_Anna_BlocksBasilHouseUpstairsAccess
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_NPCEvent_Anna_BlocksBasilHouseUpstairsAccess_AnnaSaysUpstairsIsNotCleaned,
         gText_NPCEvent_Anna_BlocksBasilHouseUpstairsAccess_AnnaSaysDoNotGoUpstairs,
     },
@@ -2848,7 +2848,7 @@ mary_script_symbols
     // Script ID: 0325
     EventScript_SystemMenu_GameCubeLinkAWLCharacterProfileBrowser
     {
-        mary_local_type(var_2, MaryAwlProfileMenuResult),
+        script_local_type(var_2, AwlProfileMenuResult),
         gText_SystemMenu_GameCubeLinkAWLCharacterProfileBrowser_NoProfilesUnlocked,
         gText_SystemMenu_GameCubeLinkAWLCharacterProfileBrowser_PreviousPage,
         gText_SystemMenu_GameCubeLinkAWLCharacterProfileBrowser_CharacterTakakura,
@@ -2894,8 +2894,8 @@ mary_script_symbols
     // Script ID: 0326
     EventScript_SystemMenu_TelephoneDirectory
     {
-        mary_local_type(var_2, MaryBool),
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_2, Bool),
+        script_local_type(var_1, Bool),
         gText_SystemMenu_TelephoneDirectory_Blacksmith,
         gText_SystemMenu_TelephoneDirectory_Supermarket,
         gText_SystemMenu_TelephoneDirectory_Woodcutter,
@@ -3217,9 +3217,9 @@ mary_script_symbols
     // Script ID: 0359
     EventScript_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster
     {
-        mary_local_type(var_4, MaryBool),
-        mary_local_type(var_3, MaryBool),
-        mary_local_type(var_6, MaryBlacksmithProductCategory),
+        script_local_type(var_4, Bool),
+        script_local_type(var_3, Bool),
+        script_local_type(var_6, BlacksmithProductCategory),
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_Change,
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_Yes,
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_No,
@@ -3339,9 +3339,9 @@ mary_script_symbols
     // Script ID: 0360
     EventScript_LocationInteraction_RecordPlayer
     {
-        mary_local_type(var_5, MaryBool),
-        mary_local_type(var_1, MaryBool),
-        mary_local_type(var_3, MaryBool),
+        script_local_type(var_5, Bool),
+        script_local_type(var_1, Bool),
+        script_local_type(var_3, Bool),
         gText_LocationInteraction_RecordPlayer_RecordPlayer,
         gText_LocationInteraction_RecordPlayer_PageIndicator01Of10,
         gText_LocationInteraction_RecordPlayer_PreviousPage,
@@ -3398,12 +3398,12 @@ mary_script_symbols
     },
 
     // Script ID: 0361
-    EventScript_SystemMenu_OpenToolChest
+    EventScript_SystemMenu_OpenRefrigerator
     {
     },
 
     // Script ID: 0362
-    EventScript_SystemMenu_OpenRefrigerator
+    EventScript_SystemMenu_OpenShelf
     {
     },
 
@@ -3429,7 +3429,7 @@ mary_script_symbols
     // Script ID: 0365
     EventScript_TV_MainMenuAndProgramDispatcher
     {
-        mary_local_type(var_3, MaryBool),
+        script_local_type(var_3, Bool),
         gText_TV_MainMenuAndProgramDispatcher_GoldenLumberInterferenceDotFill,
         gText_TV_MainMenuAndProgramDispatcher_GoldenLumberInterferenceDashFill,
         gText_TV_MainMenuAndProgramDispatcher_StormGoldenLumberSignalInterference,
@@ -3516,9 +3516,9 @@ mary_script_symbols
     },
 
     // Script ID: 0366
-    EventScript_SystemMenu_OpenShelfWithRareOuchMessage
+    EventScript_SystemMenu_OpenToolChestWithRareOuchMessage
     {
-        gText_SystemMenu_OpenShelfWithRareOuchMessage,
+        gText_SystemMenu_OpenToolChestWithRareOuchMessage,
     },
 
     // Script ID: 0367
@@ -3542,7 +3542,7 @@ mary_script_symbols
     // Script ID: 0368
     EventScript_LocationInteraction_FarmhouseVaseFlowerDiscardChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_VaseInspection,
         gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_ConfirmDiscardFlowers,
         gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_Yes,
@@ -3562,7 +3562,7 @@ mary_script_symbols
     // Script ID: 0371
     EventScript_LocationTransition_EnterHarvestSpritesHutWithAccessGuard
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterHarvestSpritesHutWithAccessGuard_DoorIsLocked,
     },
 
@@ -3610,63 +3610,63 @@ mary_script_symbols
     // Script ID: 0379
     EventScript_LocationTransition_EnterChurchWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterChurchWithEventDispatch_DoorIsLocked,
     },
 
     // Script ID: 0380
     EventScript_LocationTransition_EnterEllenHouseWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterEllenHouseWithEventDispatch_DoorIsLocked,
     },
 
     // Script ID: 0381
     EventScript_LocationTransition_EnterSupermarketWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterSupermarketWithEventDispatch_DoorIsLocked,
     },
 
     // Script ID: 0382
     EventScript_LocationTransition_EnterMineralClinic1FWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterMineralClinic1FWithEventDispatch_DoorIsLocked,
     },
 
     // Script ID: 0383
     EventScript_LocationTransition_EnterInn1FWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterInn1FWithEventDispatch_DoorIsLocked,
     },
 
     // Script ID: 0384
     EventScript_LocationTransition_EnterBasilHouse1FWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterBasilHouse1FWithEventDispatch_DoorIsLocked,
     },
 
     // Script ID: 0385
     EventScript_LocationTransition_EnterLibrary1FWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterLibrary1FWithEventDispatch_DoorIsLocked,
     },
 
     // Script ID: 0386
     EventScript_LocationTransition_EnterMayorHouseWithAccessGuard
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterMayorHouseWithAccessGuard_DoorIsLocked,
     },
 
     // Script ID: 0387
     EventScript_LocationTransition_EnterAjaWinery1FWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterAjaWinery1FWithEventDispatch_DoorIsLocked,
     },
 
@@ -3754,7 +3754,7 @@ mary_script_symbols
     // Script ID: 0404
     EventScript_LocationInteraction_AjaWineryMannaRoomLocked
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_AjaWineryMannaRoomLocked,
     },
 
@@ -3844,7 +3844,7 @@ mary_script_symbols
     // Script ID: 0414
     EventScript_LocationInteraction_InspectTrashCanTossTrashHere
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectTrashCanTossTrashHere,
     },
 
@@ -4142,119 +4142,119 @@ mary_script_symbols
     // Script ID: 0450
     EventScript_LocationInteraction_InspectCheeseMaker
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectCheeseMaker,
     },
 
     // Script ID: 0451
     EventScript_LocationInteraction_InspectBarnNorthRowSlot01FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnNorthRowSlot01FeedBox,
     },
 
     // Script ID: 0452
     EventScript_LocationInteraction_InspectBarnNorthRowSlot06FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnNorthRowSlot06FeedBox,
     },
 
     // Script ID: 0453
     EventScript_LocationInteraction_InspectBarnNorthRowSlot07FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnNorthRowSlot07FeedBox,
     },
 
     // Script ID: 0454
     EventScript_LocationInteraction_InspectBarnNorthRowSlot08FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnNorthRowSlot08FeedBox,
     },
 
     // Script ID: 0455
     EventScript_LocationInteraction_InspectBarnSouthRowSlot05FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnSouthRowSlot05FeedBox,
     },
 
     // Script ID: 0456
     EventScript_LocationInteraction_InspectBarnSouthRowSlot06FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnSouthRowSlot06FeedBox,
     },
 
     // Script ID: 0457
     EventScript_LocationInteraction_InspectBarnSouthRowSlot07FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnSouthRowSlot07FeedBox,
     },
 
     // Script ID: 0458
     EventScript_LocationInteraction_InspectBarnSouthRowSlot08FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnSouthRowSlot08FeedBox,
     },
 
     // Script ID: 0459
     EventScript_LocationInteraction_InspectBarnNorthRowSlot02FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnNorthRowSlot02FeedBox,
     },
 
     // Script ID: 0460
     EventScript_LocationInteraction_InspectBarnNorthRowSlot03FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnNorthRowSlot03FeedBox,
     },
 
     // Script ID: 0461
     EventScript_LocationInteraction_InspectBarnNorthRowSlot04FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnNorthRowSlot04FeedBox,
     },
 
     // Script ID: 0462
     EventScript_LocationInteraction_InspectBarnSouthRowSlot01FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnSouthRowSlot01FeedBox,
     },
 
     // Script ID: 0463
     EventScript_LocationInteraction_InspectBarnSouthRowSlot02FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnSouthRowSlot02FeedBox,
     },
 
     // Script ID: 0464
     EventScript_LocationInteraction_InspectBarnSouthRowSlot03FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnSouthRowSlot03FeedBox,
     },
 
     // Script ID: 0465
     EventScript_LocationInteraction_InspectBarnSouthRowSlot04FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnSouthRowSlot04FeedBox,
     },
 
     // Script ID: 0466
     EventScript_LocationInteraction_InspectBarnNorthRowSlot05FeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnNorthRowSlot05FeedBox,
     },
 
@@ -4267,14 +4267,14 @@ mary_script_symbols
     // Script ID: 0468
     EventScript_LocationInteraction_InspectBarnNorthPregnantAnimalFeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnNorthPregnantAnimalFeedBox,
     },
 
     // Script ID: 0469
     EventScript_LocationInteraction_InspectBarnSouthPregnantAnimalFeedBox
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectBarnSouthPregnantAnimalFeedBox,
     },
 
@@ -4292,7 +4292,7 @@ mary_script_symbols
     // Script ID: 0472
     EventScript_LocationInteraction_InspectYarnMakerPlaceWoolInHere
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_InspectYarnMakerPlaceWoolInHere,
     },
 
@@ -4484,7 +4484,7 @@ mary_script_symbols
     // Script ID: 0492
     EventScript_ShopEvent_Clinic_ExaminationChoice
     {
-        mary_local_type(var_1, MaryClinicExaminationResult),
+        script_local_type(var_1, ClinicExaminationResult),
         gText_ShopEvent_Clinic_ExaminationChoice_ReceptionDesk,
         gText_ShopEvent_Clinic_ExaminationChoice_ExaminationPrice,
         gText_ShopEvent_Clinic_ExaminationChoice_PleaseExamineMe,
@@ -4551,7 +4551,7 @@ mary_script_symbols
     // Script ID: 0496
     EventScript_ShopEvent_Blacksmith_OrderCounter
     {
-        mary_local_type(var_0, MaryBlacksmithProductCategory),
+        script_local_type(var_0, BlacksmithProductCategory),
         gText_ShopEvent_Blacksmith_OrderCounter_Counter,
         gText_ShopEvent_Blacksmith_OrderCounter_CopperSickle,
         gText_ShopEvent_Blacksmith_OrderCounter_SilverSickle,
@@ -4633,9 +4633,9 @@ mary_script_symbols
     // Script ID: 0501
     EventScript_FarmEvent_Dog_BeachFrisbeePracticeChoice
     {
-        mary_local_type(var_5, MaryBool),
-        mary_local_type(var_7, MaryBool),
-        mary_local_type(var_6, MaryBool),
+        script_local_type(var_5, Bool),
+        script_local_type(var_7, Bool),
+        script_local_type(var_6, Bool),
         gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Instructions,
         gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Option,
         gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Accept,
@@ -4767,7 +4767,7 @@ mary_script_symbols
     // Script ID: 0522
     EventScript_LocationInteraction_SaibaraPrivateRoomDoor
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_SaibaraPrivateRoomDoor,
     },
 
@@ -4825,7 +4825,7 @@ mary_script_symbols
     // Script ID: 0532
     EventScript_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatch_DoorIsLocked,
     },
 
@@ -4852,7 +4852,7 @@ mary_script_symbols
     // Script ID: 0537
     EventScript_LocationTransition_EnterBlacksmithWithEventDispatch
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterBlacksmithWithEventDispatch_DoorIsLocked,
     },
 
@@ -4864,14 +4864,14 @@ mary_script_symbols
     // Script ID: 0539
     EventScript_LocationTransition_EnterYodelRanchHouse1FWithAccessGuard
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationTransition_EnterYodelRanchHouse1FWithAccessGuard_DoorIsLocked,
     },
 
     // Script ID: 0540
     EventScript_LocationInteraction_Fireplace
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_LocationInteraction_Fireplace_ItsHot,
         gText_LocationInteraction_Fireplace_FireplaceLabel,
     },
@@ -4925,7 +4925,7 @@ mary_script_symbols
     // Script ID: 0549
     EventScript_TV_EntertainmentChannel
     {
-        mary_local_type(var_2, MaryBool),
+        script_local_type(var_2, Bool),
         gText_TV_EntertainmentChannel_SilentPause,
         gText_TV_EntertainmentChannel_LateNightNoProgramSeparator,
         gText_TV_EntertainmentChannel_PlayerScoreHeading,
@@ -5090,14 +5090,14 @@ mary_script_symbols
     // Script ID: 0569
     EventScript_LocationTransition_EnterSouthSideTownWithAccessGuard
     {
-        mary_local_type(var_2, MaryBool),
+        script_local_type(var_2, Bool),
         gText_LocationTransition_EnterSouthSideTownWithAccessGuard_DoorIsLocked,
     },
 
     // Script ID: 0570
     EventScript_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess_BarleyWarnsYouMightGetLostUpstairs,
         gText_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess_HannahBlocksTheStairs,
         gText_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess_BarleySaysDoNotGoUpstairs,
@@ -5591,7 +5591,7 @@ mary_script_symbols
     // Script ID: 0620
     EventScript_FamilyEvent_Kai_BabyBirthdayDateDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Kai_BabyBirthdayDateDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Kai_BabyBirthdayDateDialogueChoice_Yes,
         gText_FamilyEvent_Kai_BabyBirthdayDateDialogueChoice_No,
@@ -5621,7 +5621,7 @@ mary_script_symbols
     // Script ID: 0623
     EventScript_FamilyEvent_Cliff_BabyBirthdayDateDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Cliff_BabyBirthdayDateDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Cliff_BabyBirthdayDateDialogueChoice_Yes,
         gText_FamilyEvent_Cliff_BabyBirthdayDateDialogueChoice_No,
@@ -5651,7 +5651,7 @@ mary_script_symbols
     // Script ID: 0626
     EventScript_FamilyEvent_Doctor_BabyBirthdayDateDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Doctor_BabyBirthdayDateDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Doctor_BabyBirthdayDateDialogueChoice_Yes,
         gText_FamilyEvent_Doctor_BabyBirthdayDateDialogueChoice_No,
@@ -5676,7 +5676,7 @@ mary_script_symbols
     // Script ID: 0628
     EventScript_FamilyEvent_Rick_BabyBirthdayDateDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Rick_BabyBirthdayDateDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Rick_BabyBirthdayDateDialogueChoice_Yes,
         gText_FamilyEvent_Rick_BabyBirthdayDateDialogueChoice_No,
@@ -5711,7 +5711,7 @@ mary_script_symbols
     // Script ID: 0632
     EventScript_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_Yes,
         gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_No,
@@ -5742,7 +5742,7 @@ mary_script_symbols
     // Script ID: 0635
     EventScript_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_Yes,
         gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_No,
@@ -5774,7 +5774,7 @@ mary_script_symbols
     // Script ID: 0638
     EventScript_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_Yes,
         gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_No,
@@ -5806,7 +5806,7 @@ mary_script_symbols
     // Script ID: 0641
     EventScript_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice_Yes,
         gText_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice_No,
@@ -5835,7 +5835,7 @@ mary_script_symbols
     // Script ID: 0643
     EventScript_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_Yes,
         gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_No,
@@ -5874,7 +5874,7 @@ mary_script_symbols
     // Script ID: 0647
     EventScript_FamilyEvent_Gray_SpouseBirthdayDinnerDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Gray_SpouseBirthdayDinnerDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Gray_SpouseBirthdayDinnerDialogueChoice_Yes,
         gText_FamilyEvent_Gray_SpouseBirthdayDinnerDialogueChoice_No,
@@ -5909,7 +5909,7 @@ mary_script_symbols
     // Script ID: 0650
     EventScript_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_Yes,
         gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_No,
@@ -5946,7 +5946,7 @@ mary_script_symbols
     // Script ID: 0653
     EventScript_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_Yes,
         gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_No,
@@ -5983,7 +5983,7 @@ mary_script_symbols
     // Script ID: 0656
     EventScript_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice_Yes,
         gText_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice_No,
@@ -6015,7 +6015,7 @@ mary_script_symbols
     // Script ID: 0658
     EventScript_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_Yes,
         gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_No,
@@ -6056,7 +6056,7 @@ mary_script_symbols
     // Script ID: 0662
     EventScript_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_AreYouDoneWorking,
         gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_Yes,
         gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_No,
@@ -6375,7 +6375,7 @@ mary_script_symbols
     // Script ID: 0693
     EventScript_FamilyEvent_Kai_ChildInjury
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Kai_ChildInjury_HeyNickNameWakeUp,
         gText_FamilyEvent_Kai_ChildInjury_BabyFellFromTheBedI,
         gText_FamilyEvent_Kai_ChildInjury_Waaaaaaaaahhh,
@@ -6393,7 +6393,7 @@ mary_script_symbols
     // Script ID: 0694
     EventScript_FamilyEvent_Cliff_ChildInjury
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Cliff_ChildInjury_NickNameWakeUpNow,
         gText_FamilyEvent_Cliff_ChildInjury_BabyFellFromTheBedI,
         gText_FamilyEvent_Cliff_ChildInjury_Waaaaaaaaahhh,
@@ -6428,7 +6428,7 @@ mary_script_symbols
     // Script ID: 0696
     EventScript_FamilyEvent_Rick_ChildInjury
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Rick_ChildInjury_HeyNickNameWakeUp,
         gText_FamilyEvent_Rick_ChildInjury_BabyFellFromTheBedI,
         gText_FamilyEvent_Rick_ChildInjury_Waaaaaaaaahhh,
@@ -6446,7 +6446,7 @@ mary_script_symbols
     // Script ID: 0697
     EventScript_FamilyEvent_Gray_ChildInjury
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Gray_ChildInjury_NickNameWakeUpNow,
         gText_FamilyEvent_Gray_ChildInjury_BabyFellFromTheBedI,
         gText_FamilyEvent_Gray_ChildInjury_Waaaaaaaaahhh,
@@ -7108,7 +7108,7 @@ mary_script_symbols
     // Script ID: 0748
     EventScript_NPCEvent_Thomas_RandomItemRequestDelivery
     {
-        mary_local_type(var_1, MaryThomasRandomItemDeliveryMatchResult),
+        script_local_type(var_1, ThomasRandomItemDeliveryMatchResult),
         gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasAsksToSeeRequestedItem,
         gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsUnrelatedItem,
         gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsDiamondRequest,
@@ -8511,7 +8511,7 @@ mary_script_symbols
     // Script ID: 0879
     EventScript_FamilyEvent_Kappa_SpouseBirthdayDialogue
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Kappa_SpouseBirthdayDialogue_DoneWorking,
         gText_FamilyEvent_Kappa_SpouseBirthdayDialogue_Yes,
         gText_FamilyEvent_Kappa_SpouseBirthdayDialogue_No,
@@ -8567,7 +8567,7 @@ mary_script_symbols
     // Script ID: 0885
     EventScript_FamilyEvent_Gourmet_FamilyCelebrationAndAnniversaryChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Gourmet_FamilyCelebrationAndAnniversaryChoice_AreYouDoneWorking,
         gText_FamilyEvent_Gourmet_FamilyCelebrationAndAnniversaryChoice_Yes,
         gText_FamilyEvent_Gourmet_FamilyCelebrationAndAnniversaryChoice_No,
@@ -8598,7 +8598,7 @@ mary_script_symbols
     // Script ID: 0888
     EventScript_FamilyEvent_Kappa_DateChoiceWithChild
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Kappa_DateChoiceWithChild_DoneWorking,
         gText_FamilyEvent_Kappa_DateChoiceWithChild_Yes,
         gText_FamilyEvent_Kappa_DateChoiceWithChild_No,
@@ -8627,7 +8627,7 @@ mary_script_symbols
     // Script ID: 0891
     EventScript_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_AreYouDoneWorkingForThe,
         gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_AllDone,
         gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_NotYet,
@@ -8660,7 +8660,7 @@ mary_script_symbols
     // Script ID: 0894
     EventScript_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice_AreYouDoneWorkingForThe,
         gText_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice_Yes,
         gText_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice_No,
@@ -8694,7 +8694,7 @@ mary_script_symbols
     // Script ID: 0897
     EventScript_FamilyEvent_Kappa_FamilyCelebrationWithBirthdayGiftChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Kappa_FamilyCelebrationWithBirthdayGiftChoice_DoneWorking,
         gText_FamilyEvent_Kappa_FamilyCelebrationWithBirthdayGiftChoice_Yes,
         gText_FamilyEvent_Kappa_FamilyCelebrationWithBirthdayGiftChoice_No,
@@ -8726,7 +8726,7 @@ mary_script_symbols
     // Script ID: 0900
     EventScript_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_AreYouDoneWorkingForThe,
         gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_AllDone,
         gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_NotYet,
@@ -8878,7 +8878,7 @@ mary_script_symbols
     // Script ID: 0915
     EventScript_FamilyEvent_Gourmet_ChildInjury
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Gourmet_ChildInjury_GourmetWakesPlayerForChildEmergency,
         gText_FamilyEvent_Gourmet_ChildInjury_GourmetExplainsChildFellFromBed,
         gText_FamilyEvent_Gourmet_ChildInjury_ChildCriesAfterFall,
@@ -8901,7 +8901,7 @@ mary_script_symbols
     // Script ID: 0917
     EventScript_FamilyEvent_Won_ChildInjury
     {
-        mary_local_type(var_1, MaryBool),
+        script_local_type(var_1, Bool),
         gText_FamilyEvent_Won_ChildInjury_WonWakesPlayerForChildEmergency,
         gText_FamilyEvent_Won_ChildInjury_WonExplainsChildFellFromBed,
         gText_FamilyEvent_Won_ChildInjury_ChildCriesAfterFall,
@@ -8919,8 +8919,8 @@ mary_script_symbols
     // Script ID: 0918
     EventScript_TutorialEvent_MFoMTOpening_FarmOfferAndBadEndingChoice
     {
-        mary_local_type(var_1, MaryBool),
-        mary_local_type(var_2, MaryMFoMTOpeningAttackTool),
+        script_local_type(var_1, Bool),
+        script_local_type(var_2, MFoMTOpeningAttackTool),
         gText_TutorialEvent_MFoMTOpening_PlayerReturnsHome,
         gText_TutorialEvent_MFoMTOpening_PlayerLivesAlone,
         gText_TutorialEvent_MFoMTOpening_PlayerBoredWithRoutine,
@@ -9000,8 +9000,8 @@ mary_script_symbols
     // Script ID: 0921
     EventScript_FamilyEvent_Gourmet_MonthlyLunchVisit
     {
-        mary_local_type(var_0, MaryItemFoodId),
-        mary_local_type(var_1, MaryItemFoodId),
+        script_local_type(var_0, ItemFoodId),
+        script_local_type(var_1, ItemFoodId),
         gText_FamilyEvent_Gourmet_MonthlyLunchVisit_GourmetServesLunchForPlayer,
         gText_FamilyEvent_Gourmet_MonthlyLunchVisit_GourmetFinishesLunchAndSendsPlayerOutsideToClean,
     },
@@ -9009,8 +9009,8 @@ mary_script_symbols
     // Script ID: 0922
     EventScript_FamilyEvent_Gourmet_MonthlyDinnerVisit
     {
-        mary_local_type(var_0, MaryItemFoodId),
-        mary_local_type(var_1, MaryItemFoodId),
+        script_local_type(var_0, ItemFoodId),
+        script_local_type(var_1, ItemFoodId),
         gText_FamilyEvent_Gourmet_MonthlyDinnerVisit_GourmetServesDinnerForPlayer,
         gText_FamilyEvent_Gourmet_MonthlyDinnerVisit_GourmetFinishesDinnerAndSendsPlayerOutsideToClean,
     },
@@ -9084,8 +9084,8 @@ mary_script_symbols
     // Script ID: 0926
     EventScript_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice
     {
-        mary_local_type(var_1, MaryPopuriCookingRequestDish),
-        mary_local_type(var_2, MaryGirlsCookingRequestResponse),
+        script_local_type(var_1, PopuriCookingRequestDish),
+        script_local_type(var_2, GirlsCookingRequestResponse),
         gText_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice_RequestedDishJapaneseOmelet,
         gText_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice_RequestedDishOmelet,
         gText_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice_RequestedDishOmeletRice,
@@ -9109,8 +9109,8 @@ mary_script_symbols
     // Script ID: 0927
     EventScript_NPCEvent_VillageGirlsCookingRequest_KarenOrderChoice
     {
-        mary_local_type(var_1, MaryKarenCookingRequestDish),
-        mary_local_type(var_2, MaryGirlsCookingRequestResponse),
+        script_local_type(var_1, KarenCookingRequestDish),
+        script_local_type(var_2, GirlsCookingRequestResponse),
         gText_NPCEvent_VillageGirlsCookingRequest_KarenOrderChoice_RequestedDishFrenchFries,
         gText_NPCEvent_VillageGirlsCookingRequest_KarenOrderChoice_RequestedDishPopcorn,
         gText_NPCEvent_VillageGirlsCookingRequest_KarenOrderChoice_RequestedDishPizza,
@@ -9134,8 +9134,8 @@ mary_script_symbols
     // Script ID: 0928
     EventScript_NPCEvent_VillageGirlsCookingRequest_AnnOrderChoice
     {
-        mary_local_type(var_1, MaryAnnCookingRequestDish),
-        mary_local_type(var_2, MaryGirlsCookingRequestResponse),
+        script_local_type(var_1, AnnCookingRequestDish),
+        script_local_type(var_2, GirlsCookingRequestResponse),
         gText_NPCEvent_VillageGirlsCookingRequest_AnnOrderChoice_RequestedDishCheeseFondue,
         gText_NPCEvent_VillageGirlsCookingRequest_AnnOrderChoice_RequestedDishTruffleRice,
         gText_NPCEvent_VillageGirlsCookingRequest_AnnOrderChoice_RequestedDishCake,
@@ -9159,8 +9159,8 @@ mary_script_symbols
     // Script ID: 0929
     EventScript_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice
     {
-        mary_local_type(var_1, MaryMaryCookingRequestDish),
-        mary_local_type(var_2, MaryGirlsCookingRequestResponse),
+        script_local_type(var_1, MaryCookingRequestDish),
+        script_local_type(var_2, GirlsCookingRequestResponse),
         gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_RequestedDishVeggieJuice,
         gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_RequestedDishRelaxTea,
         gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_RequestedDishRaisinBread,
@@ -9184,8 +9184,8 @@ mary_script_symbols
     // Script ID: 0930
     EventScript_NPCEvent_VillageGirlsCookingRequest_ElliOrderChoice
     {
-        mary_local_type(var_1, MaryElliCookingRequestDish),
-        mary_local_type(var_2, MaryGirlsCookingRequestResponse),
+        script_local_type(var_1, ElliCookingRequestDish),
+        script_local_type(var_2, GirlsCookingRequestResponse),
         gText_NPCEvent_VillageGirlsCookingRequest_ElliOrderChoice_RequestedDishHotMilk,
         gText_NPCEvent_VillageGirlsCookingRequest_ElliOrderChoice_RequestedDishMoonDumplings,
         gText_NPCEvent_VillageGirlsCookingRequest_ElliOrderChoice_RequestedDishStrawberryMilk,
@@ -9223,13 +9223,13 @@ mary_script_symbols
     // Script ID: 0932
     EventScript_MinigameEvent_Won_AppleShuffle
     {
-        mary_local_type(var_3, MaryAppleShuffleTransformation),
-        mary_local_type(var_4, MaryAppleShuffleApple),
-        mary_local_type(var_5, MaryAppleShufflePosition),
-        mary_local_type(var_6, MaryAppleShufflePosition),
-        mary_local_type(var_7, MaryAppleShufflePosition),
-        mary_local_type(var_8, MaryBool),
-        mary_local_type(var_9, MaryBool),
+        script_local_type(var_3, AppleShuffleTransformation),
+        script_local_type(var_4, AppleShuffleApple),
+        script_local_type(var_5, AppleShufflePosition),
+        script_local_type(var_6, AppleShufflePosition),
+        script_local_type(var_7, AppleShufflePosition),
+        script_local_type(var_8, Bool),
+        script_local_type(var_9, Bool),
         gText_MinigameEvent_Won_AppleShuffle_WonIntroducesChallengeOnFirstPlay,
         gText_MinigameEvent_Won_AppleShuffle_WonIdentifiesLeftApple,
         #if defined(REGION_US)
@@ -9266,8 +9266,8 @@ mary_script_symbols
     // Script ID: 0933
     EventScript_MinigameEvent_Won_LotteryDrawing
     {
-        mary_local_type(var_3, MaryWonLotteryDrawStage),
-        mary_local_type(var_6, MaryWonLotteryResult),
+        script_local_type(var_3, WonLotteryDrawStage),
+        script_local_type(var_6, WonLotteryResult),
         gText_MinigameEvent_Won_LotteryDrawing_DisplayInitial,
         gText_MinigameEvent_Won_LotteryDrawing_AllDigitsSpinning_FrameA,
         gText_MinigameEvent_Won_LotteryDrawing_AllDigitsSpinning_FrameB,
@@ -9302,8 +9302,8 @@ mary_script_symbols
     // Script ID: 0934
     EventScript_ShopEvent_Won_ItemSellingChoice
     {
-        mary_local_type(var_3, MaryWonSellingPriceSchedule),
-        mary_local_type(var_4, MaryBool),
+        script_local_type(var_3, WonSellingPriceSchedule),
+        script_local_type(var_4, Bool),
         gText_ShopEvent_Won_ServiceUnlockedIntroduction,
         gText_ShopEvent_Won_AskPlayerToPresentItem,
         gText_ShopEvent_Won_ItemName_Turnip,
@@ -10603,7 +10603,7 @@ mary_script_symbols
     },
 
     // Script ID: 1042
-    EventScript_SystemMenu_OpenNameEntryKeyboard
+    EventScript_SystemMenu_OpenRucksackMenu
     {
     },
 
@@ -10677,7 +10677,7 @@ mary_script_symbols
     // Script ID: 1052
     EventScript_FarmEvent_Livestock_NewBirthAndNaming
     {
-        mary_local_type(var_2, MaryBool),
+        script_local_type(var_2, Bool),
         gText_FarmEvent_Livestock_NewBirthAndNaming_BirthExpectedSoon,
         gText_FarmEvent_Livestock_NewBirthAndNaming_PromptNameNewChick,
         gText_FarmEvent_Livestock_NewBirthAndNaming_PromptNameNewCalf,
@@ -10702,7 +10702,7 @@ mary_script_symbols
     // Script ID: 1054
     EventScript_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing
     {
-        mary_local_type(var_0, MaryBool),
+        script_local_type(var_0, Bool),
         gText_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing_Overslept,
         gText_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing_HammerCurseLifted,
         gText_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing_SickleCurseLifted,
@@ -10742,10 +10742,10 @@ mary_script_symbols
     },
 
     // Script ID: 1059
-    EventScript_SystemEvent_ToolUseUnavailableMessage
+    EventScript_SystemEvent_UseTeleportStone
     {
-        gText_SystemEvent_ToolUseUnavailableMessage_YouCantUseThatNow,
-        gText_SystemEvent_ToolUseUnavailableMessage_YouCantGoOutsideToday,
+        gText_SystemEvent_UseTeleportStone_YouCantUseThatNow,
+        gText_SystemEvent_UseTeleportStone_YouCantGoOutsideToday,
     },
 
     // Script ID: 1060
@@ -10756,7 +10756,7 @@ mary_script_symbols
     // Script ID: 1061
     EventScript_NPCEvent_Rick_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Rick_DialogueAndGiftResponses_RickIntroducesHimselfAndFamilyToNewFarmer,
         gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse,
         gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse,
@@ -10940,7 +10940,7 @@ mary_script_symbols
     // Script ID: 1062
     EventScript_NPCEvent_Popuri_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriIntroducesHerselfToPlayer,
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse,
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticBirthdayGiftResponse,
@@ -11030,7 +11030,7 @@ mary_script_symbols
     // Script ID: 1063
     EventScript_NPCEvent_Lillia_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Lillia_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Lillia_DialogueAndGiftResponses_BirthdayGiftResponse,
         gText_NPCEvent_Lillia_DialogueAndGiftResponses_FavoriteGiftResponse,
@@ -11074,7 +11074,7 @@ mary_script_symbols
     // Script ID: 1064
     EventScript_NPCEvent_Baby_DialogueAndInteractions
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavorableGiftWithChildNearbyResponse,
         gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavoriteGiftOrHighFriendshipRepeatResponse,
         gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse,
@@ -11128,7 +11128,7 @@ mary_script_symbols
     // Script ID: 1065
     EventScript_NPCEvent_Cliff_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_IntroductionPart1,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_IntroductionPart2,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse,
@@ -11376,7 +11376,7 @@ mary_script_symbols
     // Script ID: 1066
     EventScript_NPCEvent_Zack_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyHowAreYouDoingWorking,
         gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyPlayerYouKnowMyBirthday,
         gText_NPCEvent_Zack_DialogueAndGiftResponses_FavoriteGiftResponse,
@@ -11426,7 +11426,7 @@ mary_script_symbols
     // Script ID: 1067
     EventScript_NPCEvent_Doctor_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse,
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse,
@@ -11608,7 +11608,7 @@ mary_script_symbols
     // Script ID: 1068
     EventScript_NPCEvent_Staid_DialogueAndWorkChoices
     {
-        mary_local_type(var_0, MaryHarvestSpriteInteractionCategory),
+        script_local_type(var_0, HarvestSpriteInteractionCategory),
         gText_NPCEvent_Staid_DialogueAndWorkChoices_Introduction,
         gText_NPCEvent_Staid_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring,
         gText_NPCEvent_Staid_DialogueAndWorkChoices_TeaPartyStartsWithInvitation,
@@ -11711,7 +11711,7 @@ mary_script_symbols
     // Script ID: 1069
     EventScript_NPCEvent_Timid_DialogueAndWorkChoices
     {
-        mary_local_type(var_0, MaryHarvestSpriteInteractionCategory),
+        script_local_type(var_0, HarvestSpriteInteractionCategory),
         gText_NPCEvent_Timid_DialogueAndWorkChoices_Introduction,
         gText_NPCEvent_Timid_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring,
         gText_NPCEvent_Timid_DialogueAndWorkChoices_TeaPartyStartsWithInvitation,
@@ -11817,7 +11817,7 @@ mary_script_symbols
     // Script ID: 1070
     EventScript_NPCEvent_Nappy_DialogueAndWorkChoices
     {
-        mary_local_type(var_0, MaryHarvestSpriteInteractionCategory),
+        script_local_type(var_0, HarvestSpriteInteractionCategory),
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_Introduction,
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring,
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_TeaPartyStartsWithInvitation,
@@ -11923,7 +11923,7 @@ mary_script_symbols
     // Script ID: 1071
     EventScript_NPCEvent_Bold_DialogueAndWorkChoices
     {
-        mary_local_type(var_0, MaryHarvestSpriteInteractionCategory),
+        script_local_type(var_0, HarvestSpriteInteractionCategory),
         gText_NPCEvent_Bold_DialogueAndWorkChoices_Introduction,
         gText_NPCEvent_Bold_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring,
         gText_NPCEvent_Bold_DialogueAndWorkChoices_TeaPartyStartsWithInvitation,
@@ -12029,7 +12029,7 @@ mary_script_symbols
     // Script ID: 1072
     EventScript_NPCEvent_Chef_DialogueAndWorkChoices
     {
-        mary_local_type(var_0, MaryHarvestSpriteInteractionCategory),
+        script_local_type(var_0, HarvestSpriteInteractionCategory),
         gText_NPCEvent_Chef_DialogueAndWorkChoices_Introduction,
         gText_NPCEvent_Chef_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring,
         gText_NPCEvent_Chef_DialogueAndWorkChoices_TeaPartyStartsWithInvitation,
@@ -12132,7 +12132,7 @@ mary_script_symbols
     // Script ID: 1073
     EventScript_NPCEvent_Aqua_DialogueAndWorkChoices
     {
-        mary_local_type(var_0, MaryHarvestSpriteInteractionCategory),
+        script_local_type(var_0, HarvestSpriteInteractionCategory),
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_Introduction,
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring,
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_TeaPartyStartsWithInvitation,
@@ -12234,7 +12234,7 @@ mary_script_symbols
     // Script ID: 1074
     EventScript_NPCEvent_Hoggy_DialogueAndWorkChoices
     {
-        mary_local_type(var_0, MaryHarvestSpriteInteractionCategory),
+        script_local_type(var_0, HarvestSpriteInteractionCategory),
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_Introduction,
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring,
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_TeaPartyStartsWithInvitation,
@@ -12336,7 +12336,7 @@ mary_script_symbols
     // Script ID: 1075
     EventScript_NPCEvent_Gourmet_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Gourmet_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Gourmet_DialogueAndGiftResponses_BirthdayGiftResponse,
         #if defined(REGION_JP)
@@ -12392,7 +12392,7 @@ mary_script_symbols
     // Script ID: 1076
     EventScript_NPCEvent_Ellen_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Ellen_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Ellen_DialogueAndGiftResponses_IntroductionExplainsImpairedLegs,
         gText_NPCEvent_Ellen_DialogueAndGiftResponses_BirthdayGiftResponse,
@@ -12426,7 +12426,7 @@ mary_script_symbols
     // Script ID: 1077
     EventScript_NPCEvent_Jeff_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Jeff_DialogueAndGiftResponses_IntroductionNervousGreeting,
         gText_NPCEvent_Jeff_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Jeff_DialogueAndGiftResponses_BirthdayGiftAcknowledgement,
@@ -12476,7 +12476,7 @@ mary_script_symbols
     // Script ID: 1078
     EventScript_NPCEvent_Karen_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Karen_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_BirthdayGiftAcknowledgement,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_BirthdayAccessoryOrCosmeticRivalSpouseAcknowledgement,
@@ -12587,7 +12587,7 @@ mary_script_symbols
     // Script ID: 1079
     EventScript_NPCEvent_Sasha_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Sasha_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Sasha_DialogueAndGiftResponses_BirthdayGiftAcknowledgement,
         gText_NPCEvent_Sasha_DialogueAndGiftResponses_FavoriteGiftResponse,
@@ -12636,7 +12636,7 @@ mary_script_symbols
     // Script ID: 1080
     EventScript_NPCEvent_Doug_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Doug_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Doug_DialogueAndGiftResponses_BirthdayGiftAcknowledgement,
         gText_NPCEvent_Doug_DialogueAndGiftResponses_FavoriteGiftResponse,
@@ -12678,7 +12678,7 @@ mary_script_symbols
     // Script ID: 1081
     EventScript_NPCEvent_Ann_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Ann_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_BirthdayGiftAcknowledgement,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseBirthdayAccessoryOrCosmeticGiftResponse,
@@ -12788,7 +12788,7 @@ mary_script_symbols
     // Script ID: 1082
     EventScript_NPCEvent_LouOrRuby_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_BirthdayGiftAcknowledgement,
         gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_FavoriteGiftResponse,
         gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_LikedGiftResponse,
@@ -12826,7 +12826,7 @@ mary_script_symbols
     // Script ID: 1083
     EventScript_NPCEvent_Basil_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Basil_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Basil_DialogueAndGiftResponses_BirthdayGiftAcknowledgement,
         gText_NPCEvent_Basil_DialogueAndGiftResponses_FavoriteGiftResponse,
@@ -12879,7 +12879,7 @@ mary_script_symbols
     // Script ID: 1084
     EventScript_NPCEvent_Mary_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Mary_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseStandardBirthdayGiftAcknowledgement,
         gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticBirthdayGiftAcknowledgement,
@@ -12971,7 +12971,7 @@ mary_script_symbols
     // Script ID: 1085
     EventScript_NPCEvent_Anna_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Anna_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Anna_DialogueAndGiftResponses_BirthdayGiftAcknowledgement,
         gText_NPCEvent_Anna_DialogueAndGiftResponses_FavoriteGiftResponse,
@@ -13012,7 +13012,7 @@ mary_script_symbols
     // Script ID: 1086
     EventScript_NPCEvent_Won_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Won_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftAcknowledgement,
         gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftAcknowledgement,
@@ -13149,7 +13149,7 @@ mary_script_symbols
     // Script ID: 1087
     EventScript_NPCEvent_Thomas_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Thomas_DialogueAndGiftResponses_BirthdayGiftAcknowledgement,
         gText_NPCEvent_Thomas_DialogueAndGiftResponses_FavoriteGiftResponse,
         gText_NPCEvent_Thomas_DialogueAndGiftResponses_LikedGiftResponse,
@@ -13262,7 +13262,7 @@ mary_script_symbols
     // Script ID: 1088
     EventScript_NPCEvent_Elli_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Elli_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse,
         gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticBirthdayGiftResponse,
@@ -13355,7 +13355,7 @@ mary_script_symbols
     // Script ID: 1089
     EventScript_NPCEvent_Stu_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Stu_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Stu_DialogueAndGiftResponses_BirthdayGiftResponsePart1,
         gText_NPCEvent_Stu_DialogueAndGiftResponses_BirthdayGiftResponsePart2,
@@ -13393,7 +13393,7 @@ mary_script_symbols
     // Script ID: 1090
     EventScript_NPCEvent_Duke_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Duke_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Duke_DialogueAndGiftResponses_BirthdayGiftResponse,
         gText_NPCEvent_Duke_DialogueAndGiftResponses_FavoriteGiftResponse,
@@ -13450,7 +13450,7 @@ mary_script_symbols
     // Script ID: 1091
     EventScript_NPCEvent_Manna_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Manna_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayGiftResponse,
         gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart1,
@@ -13529,7 +13529,7 @@ mary_script_symbols
     // Script ID: 1092
     EventScript_NPCEvent_Van_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Van_DialogueAndGiftResponses_SpecialOfferIntroduction,
         gText_NPCEvent_Van_DialogueAndGiftResponses_SpecialOfferItemNameShoppingMaster,
         gText_NPCEvent_Van_DialogueAndGiftResponses_SpecialOfferPrice500000000G,
@@ -13579,7 +13579,7 @@ mary_script_symbols
     // Script ID: 1093
     EventScript_NPCEvent_Harris_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Harris_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Harris_DialogueAndGiftResponses_BirthdayGiftResponse,
         gText_NPCEvent_Harris_DialogueAndGiftResponses_FavoriteGiftResponse,
@@ -13616,7 +13616,7 @@ mary_script_symbols
     // Script ID: 1094
     EventScript_NPCEvent_Carter_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Carter_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Carter_DialogueAndGiftResponses_BirthdayGiftResponse,
         gText_NPCEvent_Carter_DialogueAndGiftResponses_FavoriteGiftResponse,
@@ -13687,7 +13687,7 @@ mary_script_symbols
     // Script ID: 1095
     EventScript_NPCEvent_Kai_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Kai_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse,
         gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse,
@@ -13880,7 +13880,7 @@ mary_script_symbols
     // Script ID: 1096
     EventScript_NPCEvent_Gray_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Gray_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse,
@@ -14056,7 +14056,7 @@ mary_script_symbols
     // Script ID: 1097
     EventScript_NPCEvent_Saibara_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Saibara_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Saibara_DialogueAndGiftResponses_BirthdayGiftInitialReaction,
         gText_NPCEvent_Saibara_DialogueAndGiftResponses_BirthdayGiftGratefulResponse,
@@ -14108,7 +14108,7 @@ mary_script_symbols
     // Script ID: 1098
     EventScript_NPCEvent_Gotz_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_BirthdayGiftResponse,
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_FavoriteGiftResponse,
@@ -14157,7 +14157,7 @@ mary_script_symbols
     // Script ID: 1099
     EventScript_NPCEvent_May_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_May_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_May_DialogueAndGiftResponses_BirthdayGiftInitialReaction,
         gText_NPCEvent_May_DialogueAndGiftResponses_BirthdayGiftReflectsOnMissingMother,
@@ -14198,7 +14198,7 @@ mary_script_symbols
     // Script ID: 1100
     EventScript_NPCEvent_Barley_DialogueAndGiftResponses
     {
-        mary_local_type(var_0, MaryNpcHeldItemInteractionCategory),
+        script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Barley_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Barley_DialogueAndGiftResponses_BirthdayGiftResponse,
         gText_NPCEvent_Barley_DialogueAndGiftResponses_FavoriteGiftResponse,
@@ -14739,7 +14739,7 @@ mary_script_symbols
     // Script ID: 1111
     EventScript_TV_HarvestGoddessRockPaperScissors
     {
-        mary_local_type(var_2, MaryHarvestGoddessGameRoundResult),
+        script_local_type(var_2, HarvestGoddessGameRoundResult),
         gText_TV_HarvestGoddessRockPaperScissors_UnavailableIntroduction,
         gText_TV_HarvestGoddessRockPaperScissors_Instructions,
         #if defined(REGION_JP)
@@ -14773,9 +14773,9 @@ mary_script_symbols
     // Script ID: 1112
     EventScript_TV_HarvestGoddessNumberGuessing
     {
-        mary_local_type(var_2, MaryHarvestGoddessGameRoundResult),
-        mary_local_type(var_6, MaryBool),
-        mary_local_type(var_5, MaryBool),
+        script_local_type(var_2, HarvestGoddessGameRoundResult),
+        script_local_type(var_6, Bool),
+        script_local_type(var_5, Bool),
         gText_TV_HarvestGoddessNumberGuessing_DailySessionEnded,
         gText_TV_HarvestGoddessNumberGuessing_Instructions,
         gText_TV_HarvestGoddessNumberGuessing_NumberDisplay,
@@ -15580,7 +15580,7 @@ mary_script_symbols
     // Script ID: 1122
     EventScript_TV_Shopping_ProductBroadcasts
     {
-        mary_local_type(var_3, MaryBool),
+        script_local_type(var_3, Bool),
         gText_TV_Shopping_ProductClockBroadcast,
         gText_TV_Shopping_ProductMirrorBroadcast,
         gText_TV_Shopping_ProductRefrigeratorBroadcast,
@@ -15795,7 +15795,7 @@ mary_script_symbols
     // Script ID: 1131
     EventScript_MinigameEvent_OneHundredQuestionQuiz
     {
-        mary_local_type(var_2, MaryBool),
+        script_local_type(var_2, Bool),
         gText_MinigameEvent_OneHundredQuestionQuiz_QuestionCounter,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_6,
@@ -18416,7 +18416,7 @@ mary_script_symbols
     // Script ID: 1323
     EventScript_FestivalEvent_MoonViewing_WithPartnerAndDumplingGift
     {
-        mary_local_type(var_1, MaryMoonDumplingGiftSource),
+        script_local_type(var_1, MoonDumplingGiftSource),
         gText_FestivalEvent_MoonViewing_WithPartnerAndDumplingGift_HowBeautiful,
         gText_FestivalEvent_MoonViewing_WithPartnerAndDumplingGift_ItsPretty,
         gText_FestivalEvent_MoonViewing_WithPartnerAndDumplingGift_ItsBreathtaking,
@@ -18901,10 +18901,10 @@ mary_script_symbols
     // Script ID: 1381
     EventScript_FestivalEvent_StarryNight_InvitationMailDelivery
     {
-        mary_local_type(var_5, MaryBool),
-        mary_local_type(var_4, MaryBool),
-        mary_local_type(var_3, MaryBool),
-        mary_local_type(var_2, MaryBool),
+        script_local_type(var_5, Bool),
+        script_local_type(var_4, Bool),
+        script_local_type(var_3, Bool),
+        script_local_type(var_2, Bool),
         gText_FestivalEvent_StarryNight_InvitationMailDelivery_OneAvailableInvitationCount,
         gText_FestivalEvent_StarryNight_InvitationMailDelivery_TwoAvailableInvitationsCount,
         gText_FestivalEvent_StarryNight_InvitationMailDelivery_ThreeAvailableInvitationsCount,

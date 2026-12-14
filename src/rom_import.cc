@@ -5,12 +5,13 @@
 #include <limits>
 #include <stdexcept>
 
-namespace mary
+namespace fomtscript
 {
 namespace
 {
 constexpr std::size_t metadata_size = 32;
-const std::string metadata_magic = "MARYTAB1";
+const std::string metadata_magic = "FOMTTAB1";
+constexpr std::uint32_t metadata_checksum_seed = 0x464F4D54; // FOMT
 [[noreturn]] void fail(const std::string &text)
 {
     throw std::runtime_error(text);
@@ -66,7 +67,7 @@ std::optional<std::array<std::uint32_t, 5>> metadata(const Bytes &rom,
     if (!std::equal(rom.begin() + at, rom.begin() + at + 8, metadata_magic.begin()))
         return std::nullopt;
     std::array<std::uint32_t, 5> words{};
-    std::uint32_t checksum = 0x4d415259;
+    std::uint32_t checksum = metadata_checksum_seed;
     for (std::size_t i = 0; i < words.size(); ++i)
     {
         words[i] = read_u32(rom, at + 8 + i * 4);
@@ -75,7 +76,7 @@ std::optional<std::array<std::uint32_t, 5>> metadata(const Bytes &rom,
     if (words[0] != 1 || read_u32(rom, at + 28) != checksum || words[2] == 0 ||
         words[1] >= gba_rom_max_size || words[1] > rom.size() ||
         words[2] > (rom.size() - words[1]) / 4 || words[3] > words[4] || words[4] > rom.size())
-        fail("invalid Mary pointer-table metadata");
+        fail("invalid FoMTScript pointer-table metadata");
     return words;
 }
 void write_metadata(Bytes &rom,
@@ -95,7 +96,7 @@ void write_metadata(Bytes &rom,
                                         std::uint32_t(slots),
                                         std::uint32_t(scripts.start),
                                         std::uint32_t(scripts.end) };
-    std::uint32_t checksum = 0x4d415259;
+    std::uint32_t checksum = metadata_checksum_seed;
     for (std::size_t i = 0; i < words.size(); ++i)
     {
         patch(rom, at + 8 + i * 4, words[i]);
@@ -119,27 +120,27 @@ std::optional<NativeScriptLayout> identify_rom(const Bytes &rom)
         code(rom.begin() + 0xac, rom.begin() + 0xb0);
     if (title == std::string("BOKUMONOGBA\0", 12) && code == "A4NJ")
         return NativeScriptLayout{
-            "MARY_FOMT_JP", 0x0f8230, 1329, { 0x03f510, 0x0df4d4, 0x0dfce0 }
+            "FOMT_JP", 0x0f8230, 1329, { 0x03f510, 0x0df4d4, 0x0dfce0 }
         };
     if (title == "HARVESTMOGBA" && code == "A4NE")
         return NativeScriptLayout{
-            "MARY_FOMT_US", 0x0f89d4, 1329, { 0x03f89c, 0x0dfd20, 0x0e0534 }
+            "FOMT_US", 0x0f89d4, 1329, { 0x03f89c, 0x0dfd20, 0x0e0534 }
         };
     if (title == "HARVESTMOGBA" && code == "A4NP")
         return NativeScriptLayout{
-            "MARY_FOMT_EU", 0x0f8a20, 1329, { 0x03f8b0, 0x0dfd6c, 0x0e0580 }
+            "FOMT_EU", 0x0f8a20, 1329, { 0x03f8b0, 0x0dfd6c, 0x0e0580 }
         };
     if (title == "HARVESTMOGER" && code == "A4ND")
         return NativeScriptLayout{
-            "MARY_FOMT_DE", 0x0f8ebc, 1329, { 0x03f794, 0x0dfc84, 0x0e0498 }
+            "FOMT_DE", 0x0f8ebc, 1329, { 0x03f794, 0x0dfc84, 0x0e0498 }
         };
     if (title == std::string("BOKUMONOGBA\0", 12) && code == "BFGJ")
         return NativeScriptLayout{
-            "MARY_MFOMT_JP", 0x10145c, 1416, { 0x03f7e4, 0x0e7d64, 0x0e8578 }
+            "MFOMT_JP", 0x10145c, 1416, { 0x03f7e4, 0x0e7d64, 0x0e8578 }
         };
     if (title == std::string("HM MFOM USA\0", 12) && code == "BFGE")
         return NativeScriptLayout{
-            "MARY_MFOMT_US", 0x1014bc, 1416, { 0x03fa88, 0x0e8254, 0x0e8a68 }
+            "MFOMT_US", 0x1014bc, 1416, { 0x03fa88, 0x0e8254, 0x0e8a68 }
         };
     return std::nullopt;
 }
@@ -382,4 +383,4 @@ std::optional<std::pair<std::size_t, std::uint32_t>> pointer_extension_conflict(
     return std::nullopt;
 }
 
-} // namespace mary
+} // namespace fomtscript
